@@ -103,7 +103,6 @@ const SCRAPBOOK_PAGES = [
 // KOLASE HALAMAN KANAN SCRAPBOOK (HALAMAN 1 - 9 + AKSEN BUNGA)
 // ============================================================================
 const SCRAPBOOK_RIGHT_COLLAGES = [
-    // Halaman 1: Ulang Tahun ke-19 (Lingkaran Sobek + Lego Peri + Chat + Sakura)
     `
     <div class="sb-collage sb-layout-1">
         <img src="static/scrapbook/1.png" alt="Memory 1" class="sb-item sb-p1-a" loading="eager">
@@ -113,7 +112,6 @@ const SCRAPBOOK_RIGHT_COLLAGES = [
         <img src="static/scrapbook/flower-1.png" alt="Sakura Flower" class="sb-item sb-flower sb-p1-flower" loading="eager">
     </div>
     `,
-    // Halaman 2: Dunia Kuliah & Adaptasi (Kamera Pink + Foto Klip + Daisy Pink)
     `
     <div class="sb-collage sb-layout-2">
         <img src="static/scrapbook/5.png" alt="Pink Camera" class="sb-item sb-p2-cam" loading="lazy">
@@ -121,14 +119,12 @@ const SCRAPBOOK_RIGHT_COLLAGES = [
         <img src="static/scrapbook/flower-3.png" alt="Pink Daisy" class="sb-item sb-flower sb-p2-flower" loading="lazy">
     </div>
     `,
-    // Halaman 3: Tugas Padat & Hari Riwueh (Kamera Silver Panik + Toolbar MS Paint)
     `
     <div class="sb-collage sb-layout-3">
         <img src="static/scrapbook/9.png" alt="Silver Camera" class="sb-item sb-p3-cam" loading="lazy">
         <img src="static/scrapbook/20.png" alt="Paint Toolbar" class="sb-item sb-p3-tool" loading="lazy">
     </div>
     `,
-    // Halaman 4: Kamu Nggak Sendirian (Kolase 2x2 Boneka Buah)
     `
     <div class="sb-collage sb-layout-4">
         <img src="static/scrapbook/12.png" alt="Strawberry Frame" class="sb-item sb-p4-f1" loading="lazy">
@@ -137,7 +133,6 @@ const SCRAPBOOK_RIGHT_COLLAGES = [
         <img src="static/scrapbook/15.png" alt="Avocado Frame" class="sb-item sb-p4-f4" loading="lazy">
     </div>
     `,
-    // Halaman 5: Selalu Menemani (Bingkai Koran Kocak + Chat Bubble)
     `
     <div class="sb-collage sb-layout-5">
         <img src="static/scrapbook/3.png" alt="Newspaper Funny" class="sb-item sb-p5-news1" loading="lazy">
@@ -145,14 +140,12 @@ const SCRAPBOOK_RIGHT_COLLAGES = [
         <img src="static/scrapbook/22.png" alt="Playful Chat" class="sb-item sb-blend-multiply sb-p5-chat" loading="lazy">
     </div>
     `,
-    // Halaman 6: Bangga Sama Kamu, Olel (Potret Golden Hour + Bunga Peach)
     `
     <div class="sb-collage sb-layout-6">
         <img src="static/scrapbook/6.png" alt="Golden Hour Portrait" class="sb-item sb-p6-hero" loading="lazy">
         <img src="static/scrapbook/flower-4.png" alt="Peach Blossom" class="sb-item sb-flower sb-p6-flower" loading="lazy">
     </div>
     `,
-    // Halaman 7: Doa & Harapan 19 Tahun (Duet Foto Klip + Bunga Kelopak Pink)
     `
     <div class="sb-collage sb-layout-7">
         <img src="static/scrapbook/7.png" alt="Rainbow Clip" class="sb-item sb-p7-top" loading="lazy">
@@ -160,7 +153,6 @@ const SCRAPBOOK_RIGHT_COLLAGES = [
         <img src="static/scrapbook/flower-2.png" alt="Soft Pink Flower" class="sb-item sb-flower sb-p7-flower" loading="lazy">
     </div>
     `,
-    // Halaman 8: Tempat Pulang & Pelukan (Polaroid Cermin + Kucing Buah + Bunga Matahari)
     `
     <div class="sb-collage sb-layout-8">
         <img src="static/scrapbook/16.png" alt="Mirror Polaroid" class="sb-item sb-p8-polaroid" loading="lazy">
@@ -168,7 +160,6 @@ const SCRAPBOOK_RIGHT_COLLAGES = [
         <img src="static/scrapbook/flower-5.png" alt="Golden Sunflower" class="sb-item sb-flower sb-p8-flower" loading="lazy">
     </div>
     `,
-    // Halaman 9: Penutup (Dua Photobooth Strip Berdampingan)
     `
     <div class="sb-collage sb-layout-9">
         <img src="static/scrapbook/10.png" alt="Blue Photobooth" class="sb-item sb-p9-strip1" loading="lazy">
@@ -244,47 +235,81 @@ function preloadScrapbookImages() {
 }
 
 // ============================================================================
-// BUKA AMPLOP UTAMA (openGift)
+// ANIMASI BUKA AMPLOP BERURUTAN (SEGEL -> FLAP -> SURAT -> OVERLAY)
 // ============================================================================
-function openGift() {
+function openGift(event) {
+    if (event) event.stopPropagation();
     if (isEnvelopeOpened) return;
     isEnvelopeOpened = true;
 
     const overlay = document.getElementById("envelope-overlay");
     const card = document.getElementById("envelope-card");
+    const seal = document.getElementById("wax-seal");
+    const flap = document.getElementById("env-flap-top");
+    const letterPeek = document.getElementById("env-letter-peek");
     const mainContent = document.getElementById("main-content");
 
     if (card) {
         card.classList.add("opening");
-        motionPlay(card, { scale: [1, 1.035, 0.99] }, { duration: 0.55, ease: EASE_SILKY });
+        motionPlay(card, { scale: [1, 1.03, 1] }, { duration: 0.45, ease: EASE_SILKY });
     }
 
-    // Putar lagu latar secara halus saat amplop dibuka
+    // Putar lagu latar saat segel dibuka
     playCurrentTrackDirect(true);
 
+    // 1. Segel lilin pecah / melepas segel (0 ms)
+    if (seal) {
+        seal.classList.add("broken");
+        motionPlay(seal, { scale: [1, 1.32, 0], rotate: [0, -10, 18], opacity: [1, 1, 0] }, { duration: 0.34, ease: EASE_SILKY });
+    }
+
+    // 2. Tutup atas amplop terbuka ke atas (220 ms)
+    setTimeout(() => {
+        if (flap) {
+            flap.classList.add("open");
+            motionPlay(flap, { rotateX: [0, 180] }, { duration: 0.52, ease: EASE_SILKY });
+            setTimeout(() => {
+                flap.style.zIndex = "1";
+            }, 240);
+        }
+    }, 220);
+
+    // 3. Kertas surat menyembul keluar dari dalam amplop (520 ms)
+    setTimeout(() => {
+        if (letterPeek) {
+            letterPeek.classList.add("pulled");
+            motionPlay(letterPeek, { y: [-14, -82], scale: [1, 1.05] }, { duration: 0.55, ease: EASE_SILKY });
+        }
+    }, 520);
+
+    // 4. Layar amplop terangkat & konten utama muncul (1050 ms)
     setTimeout(() => {
         if (overlay) {
             overlay.classList.add("opened");
+            motionPlay(overlay, { y: ["0%", "-100%"], opacity: [1, 0] }, { duration: 0.85, ease: EASE_SILKY });
         }
+
         if (mainContent) {
             mainContent.classList.add("visible");
-            const headerItems = mainContent.querySelectorAll(".header-area .motion-item");
-            if (headerItems.length > 0) {
+            mainContent.style.opacity = "1";
+            mainContent.style.pointerEvents = "auto";
+
+            const heroItems = mainContent.querySelectorAll(".hero-stagger");
+            if (heroItems.length > 0) {
                 motionPlay(
-                    headerItems,
-                    { opacity: [0, 1], y: [20, 0], scale: [0.97, 1] },
-                    { duration: 0.7, delay: stagger(0.1), ease: EASE_SILKY }
+                    heroItems,
+                    { opacity: [0, 1], y: [24, 0], scale: [0.97, 1] },
+                    { duration: 0.72, delay: stagger(0.1), ease: EASE_SILKY }
                 );
             }
         }
 
-        // Sembunyikan overlay sepenuhnya setelah transisi fade selesai
         setTimeout(() => {
             if (overlay) {
                 overlay.style.display = "none";
             }
-        }, 950);
-    }, 760);
+        }, 900);
+    }, 1050);
 }
 
 // ============================================================================
@@ -293,14 +318,9 @@ function openGift() {
 function updateNavigationUI(index) {
     const total = SCRAPBOOK_PAGES.length;
 
-    const badge = document.getElementById("fold-step-badge");
+    const badge = document.getElementById("fold-counter-badge");
     if (badge) {
         badge.textContent = `Halaman ${index + 1} / ${total}`;
-    }
-
-    const progressFill = document.getElementById("fold-progress-fill");
-    if (progressFill) {
-        progressFill.style.width = `${((index + 1) / total) * 100}%`;
     }
 
     const prevBtn = document.getElementById("btn-prev-fold");
@@ -311,7 +331,7 @@ function updateNavigationUI(index) {
     }
     if (nextBtn) {
         nextBtn.disabled = index >= total - 1;
-        nextBtn.textContent = index >= total - 1 ? "Selesai ♥" : "Selanjutnya →";
+        nextBtn.textContent = index >= total - 1 ? "Selesai ♥" : "Berikutnya →";
     }
 }
 
@@ -331,23 +351,21 @@ function flipToSpread(targetIndex) {
         return;
     }
 
-    const bookEl = document.getElementById("scrapbook-book");
     const leftEl = document.getElementById("scrapbook-base-left");
     const rightEl = document.getElementById("scrapbook-base-right");
     const leafEl = document.getElementById("scrapbook-flip-leaf");
-    const frontEl = document.getElementById("flip-leaf-front");
-    const backEl = document.getElementById("flip-leaf-back");
+    const frontEl = document.getElementById("scrapbook-flip-front");
+    const backEl = document.getElementById("scrapbook-flip-back");
 
     const isMobileStack = window.innerWidth <= 780 || prefersReducedMotion;
 
-    // Mode HP (1 kolom vertikal) atau Reduced Motion: transisi halus tanpa leaf 3D tersembunyi
-    if (isMobileStack || !bookEl || !leftEl || !rightEl || !leafEl || !frontEl || !backEl) {
+    if (isMobileStack || !leftEl || !rightEl || !leafEl || !frontEl || !backEl) {
         isFlipping = true;
+        const slideDir = targetIndex > currentSpread ? 14 : -14;
         currentSpread = targetIndex;
         renderStaticSpread(currentSpread);
 
         if (!prefersReducedMotion && leftEl && rightEl) {
-            const slideDir = targetIndex > currentSpread ? 14 : -14;
             motionPlay([leftEl, rightEl], { opacity: [0.35, 1], x: [slideDir, 0] }, { duration: 0.36, ease: EASE_SILKY });
         }
 
@@ -360,25 +378,32 @@ function flipToSpread(targetIndex) {
     isFlipping = true;
     const isForward = targetIndex > currentSpread;
 
-    bookEl.classList.add("is-flipping");
-    leafEl.classList.remove("flipping-forward", "flipping-backward");
-
     if (isForward) {
-        // Halaman kanan bawah langsung menampilkan halaman tujuan
         rightEl.innerHTML = buildRightPageHTML(targetIndex);
         frontEl.innerHTML = buildRightPageHTML(currentSpread);
         backEl.innerHTML = buildLeftPageHTML(targetIndex);
 
-        void leafEl.offsetWidth; // Force reflow agar keyframe CSS mulai dari 0deg
-        leafEl.classList.add("flipping-forward");
+        leafEl.style.transition = "none";
+        leafEl.style.transform = "rotateY(0deg)";
+        leafEl.classList.add("is-active");
+
+        void leafEl.offsetWidth;
+
+        leafEl.style.transition = "transform 0.65s cubic-bezier(0.45, 0.05, 0.25, 1)";
+        leafEl.style.transform = "rotateY(-180deg)";
     } else {
-        // Halaman kiri bawah langsung menampilkan halaman sebelumnya
         leftEl.innerHTML = buildLeftPageHTML(targetIndex);
         frontEl.innerHTML = buildRightPageHTML(targetIndex);
         backEl.innerHTML = buildLeftPageHTML(currentSpread);
 
-        void leafEl.offsetWidth; // Force reflow agar keyframe CSS mulai dari -180deg
-        leafEl.classList.add("flipping-backward");
+        leafEl.style.transition = "none";
+        leafEl.style.transform = "rotateY(-180deg)";
+        leafEl.classList.add("is-active");
+
+        void leafEl.offsetWidth;
+
+        leafEl.style.transition = "transform 0.65s cubic-bezier(0.45, 0.05, 0.25, 1)";
+        leafEl.style.transform = "rotateY(0deg)";
     }
 
     updateNavigationUI(targetIndex);
@@ -387,12 +412,12 @@ function flipToSpread(targetIndex) {
         currentSpread = targetIndex;
         renderStaticSpread(currentSpread);
 
-        leafEl.classList.remove("flipping-forward", "flipping-backward");
+        leafEl.classList.remove("is-active");
+        leafEl.style.transition = "none";
         frontEl.innerHTML = "";
         backEl.innerHTML = "";
-        bookEl.classList.remove("is-flipping");
         isFlipping = false;
-    }, 830);
+    }, 670);
 }
 
 // ============================================================================
@@ -410,8 +435,10 @@ export const envelopeFoldHandlers = {
     openGift,
     foldPrev,
     unfoldNext,
-    nextPage: unfoldNext,
+    prevSpread: foldPrev,
+    nextSpread: unfoldNext,
     prevPage: foldPrev,
+    nextPage: unfoldNext,
     goToPage: (pageNumber) => flipToSpread(pageNumber - 1)
 };
 

@@ -54,6 +54,16 @@
     z-index: 1;
 }
 
+/* Pembungkus utama 2 halaman di dalam sampul */
+.scrapbook-book {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    transform-style: preserve-3d;
+    z-index: 2;
+}
+
 /* ============================================================================
    HALAMAN KIRI & KANAN (KERTAS VINTAGE KREM)
    ============================================================================ */
@@ -76,25 +86,29 @@
     z-index: 2;
 }
 
-.scrapbook-left {
+.scrapbook-left,
+.page-left {
     border-radius: 11px 3px 3px 11px;
     box-shadow:
         inset -14px 0 24px rgba(68, 42, 24, 0.14),
         inset 2px 0 5px rgba(255, 255, 255, 0.75);
+    cursor: pointer;
 }
 
-.scrapbook-right {
+.scrapbook-right,
+.page-right {
     border-radius: 3px 11px 11px 3px;
     box-shadow:
         inset 14px 0 24px rgba(68, 42, 24, 0.14),
         inset -2px 0 5px rgba(255, 255, 255, 0.75);
+    cursor: pointer;
 }
 
 /* Lipatan tengah buku (Spine Crease) */
 .scrapbook-spine-crease {
     position: absolute;
-    top: 8px;
-    bottom: 8px;
+    top: 0;
+    bottom: 0;
     left: 50%;
     width: 32px;
     transform: translateX(-50%);
@@ -263,10 +277,10 @@
 
 .scrapbook-flip-leaf {
     position: absolute;
-    top: 8px;
-    bottom: 8px;
+    top: 0;
+    bottom: 0;
     left: 50%;
-    width: calc(50% - 8px);
+    width: 50%;
     transform-origin: left center;
     transform-style: preserve-3d;
     pointer-events: none;
@@ -278,18 +292,60 @@
     display: block;
 }
 
+.flip-face,
 .flip-leaf-face {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    overflow: hidden;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     box-shadow: 0 10px 26px rgba(34, 18, 10, 0.28);
 }
 
+.flip-front {
+    border-radius: 3px 11px 11px 3px;
+    background-color: #fbf5e8;
+    background-image:
+        radial-gradient(circle at 18% 15%, rgba(255, 240, 215, 0.7) 0%, transparent 55%),
+        radial-gradient(circle at 82% 85%, rgba(228, 206, 175, 0.45) 0%, transparent 60%),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 23px,
+            rgba(182, 148, 114, 0.14) 24px
+        );
+    box-shadow:
+        inset 14px 0 24px rgba(68, 42, 24, 0.14),
+        inset -2px 0 5px rgba(255, 255, 255, 0.75);
+}
+
+.flip-back,
 .flip-leaf-back {
     transform: rotateY(180deg);
+    border-radius: 11px 3px 3px 11px;
+    background-color: #fbf5e8;
+    background-image:
+        radial-gradient(circle at 18% 15%, rgba(255, 240, 215, 0.7) 0%, transparent 55%),
+        radial-gradient(circle at 82% 85%, rgba(228, 206, 175, 0.45) 0%, transparent 60%),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 23px,
+            rgba(182, 148, 114, 0.14) 24px
+        );
+    color: #3f2b22;
+    box-shadow:
+        inset -14px 0 24px rgba(68, 42, 24, 0.14),
+        inset 2px 0 5px rgba(255, 255, 255, 0.75);
+}
+
+.flip-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(28, 15, 8, 0.16), transparent 45%, rgba(28, 15, 8, 0.1));
+    pointer-events: none;
 }
 
 /* ============================================================================
@@ -314,6 +370,11 @@
     cursor: pointer;
     transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
     box-shadow: 0 6px 16px rgba(10, 5, 18, 0.35);
+}
+
+.btn-scrapbook-nav.primary {
+    background: linear-gradient(135deg, rgba(224, 72, 133, 0.85), rgba(132, 54, 138, 0.88));
+    border-color: rgba(255, 198, 228, 0.5);
 }
 
 .btn-scrapbook-nav:hover:not(:disabled) {
@@ -360,238 +421,91 @@
     opacity: 0.96;
 }
 
-/* Menyatu mulus di atas kertas krem untuk stiker chat bubble */
 .sb-blend-multiply {
     mix-blend-mode: multiply;
     filter: none;
 }
 
-/* Halaman 1: Lingkaran Sobek + Lego Peri + Chat Bubble + Sakura */
-.sb-p1-a {
-    top: 2%;
-    left: 1%;
-    width: 56%;
-    max-height: 54%;
-    transform: rotate(-5deg);
-    z-index: 2;
-}
-.sb-p1-b {
-    bottom: 3%;
-    right: 1%;
-    width: 56%;
-    max-height: 54%;
-    transform: rotate(5deg);
-    z-index: 3;
-}
-.sb-p1-fairy {
-    bottom: 4%;
-    left: 4%;
-    width: 34%;
-    max-height: 36%;
-    transform: rotate(-7deg);
-    z-index: 4;
-}
-.sb-p1-chat {
-    top: 5%;
-    right: 0%;
-    width: 44%;
-    transform: rotate(4deg);
-    z-index: 4;
-}
-.sb-p1-flower {
-    top: 46%;
-    left: 2%;
-    width: 22%;
-    max-height: 22%;
-    transform: rotate(-12deg);
-    z-index: 4;
-}
+/* Halaman 1 */
+.sb-p1-a { top: 2%; left: 1%; width: 56%; max-height: 54%; transform: rotate(-5deg); z-index: 2; }
+.sb-p1-b { bottom: 3%; right: 1%; width: 56%; max-height: 54%; transform: rotate(5deg); z-index: 3; }
+.sb-p1-fairy { bottom: 4%; left: 4%; width: 34%; max-height: 36%; transform: rotate(-7deg); z-index: 4; }
+.sb-p1-chat { top: 5%; right: 0%; width: 44%; transform: rotate(4deg); z-index: 4; }
+.sb-p1-flower { top: 46%; left: 2%; width: 22%; max-height: 22%; transform: rotate(-12deg); z-index: 4; }
 
-/* Halaman 2: Kamera Pink + Foto Klip Besi + Daisy Pink */
-.sb-p2-cam {
-    top: 2%;
-    left: 2%;
-    width: 68%;
-    max-height: 50%;
-    transform: rotate(-4deg);
-    z-index: 2;
-}
-.sb-p2-clip {
-    bottom: 2%;
-    right: 2%;
-    width: 66%;
-    max-height: 56%;
-    transform: rotate(3.5deg);
-    z-index: 3;
-}
-.sb-p2-flower {
-    top: 5%;
-    right: 4%;
-    width: 24%;
-    max-height: 24%;
-    transform: rotate(12deg);
-    z-index: 4;
-}
+/* Halaman 2 */
+.sb-p2-cam { top: 2%; left: 2%; width: 68%; max-height: 50%; transform: rotate(-4deg); z-index: 2; }
+.sb-p2-clip { bottom: 2%; right: 2%; width: 66%; max-height: 56%; transform: rotate(3.5deg); z-index: 3; }
+.sb-p2-flower { top: 5%; right: 4%; width: 24%; max-height: 24%; transform: rotate(12deg); z-index: 4; }
 
-/* Halaman 3: Kamera Silver Panik + Toolbar MS Paint */
-.sb-p3-cam {
-    top: 16%;
-    left: 0%;
-    width: 74%;
-    max-height: 68%;
-    transform: rotate(-3deg);
-    z-index: 3;
-}
-.sb-p3-tool {
-    top: 8%;
-    right: 1%;
-    width: 27%;
-    max-height: 84%;
-    transform: rotate(2.5deg);
-    z-index: 2;
-}
+/* Halaman 3 */
+.sb-p3-cam { top: 16%; left: 0%; width: 74%; max-height: 68%; transform: rotate(-3deg); z-index: 3; }
+.sb-p3-tool { top: 8%; right: 1%; width: 27%; max-height: 84%; transform: rotate(2.5deg); z-index: 2; }
 
-/* Halaman 4: Grid 2x2 Boneka Buah */
-.sb-p4-f1 {
-    top: 1%;
-    left: 3%;
-    width: 45%;
-    max-height: 47%;
-    transform: rotate(-3deg);
-}
-.sb-p4-f2 {
-    top: 1%;
-    right: 3%;
-    width: 45%;
-    max-height: 47%;
-    transform: rotate(3deg);
-}
-.sb-p4-f3 {
-    bottom: 1%;
-    left: 3%;
-    width: 45%;
-    max-height: 47%;
-    transform: rotate(2.5deg);
-}
-.sb-p4-f4 {
-    bottom: 1%;
-    right: 3%;
-    width: 45%;
-    max-height: 47%;
-    transform: rotate(-2.5deg);
-}
+/* Halaman 4 */
+.sb-p4-f1 { top: 1%; left: 3%; width: 45%; max-height: 47%; transform: rotate(-3deg); }
+.sb-p4-f2 { top: 1%; right: 3%; width: 45%; max-height: 47%; transform: rotate(3deg); }
+.sb-p4-f3 { bottom: 1%; left: 3%; width: 45%; max-height: 47%; transform: rotate(2.5deg); }
+.sb-p4-f4 { bottom: 1%; right: 3%; width: 45%; max-height: 47%; transform: rotate(-2.5deg); }
 
-/* Halaman 5: Bingkai Koran Kocak + Chat Bubble */
-.sb-p5-news1 {
-    top: 1%;
-    left: 2%;
-    width: 68%;
-    max-height: 48%;
-    transform: rotate(-3.5deg);
-    z-index: 2;
-}
-.sb-p5-news2 {
-    bottom: 1%;
-    right: 2%;
-    width: 72%;
-    max-height: 50%;
-    transform: rotate(3deg);
-    z-index: 3;
-}
-.sb-p5-chat {
-    top: 16%;
-    right: -2%;
-    width: 42%;
-    transform: rotate(5deg);
-    z-index: 4;
-}
+/* Halaman 5 */
+.sb-p5-news1 { top: 1%; left: 2%; width: 68%; max-height: 48%; transform: rotate(-3.5deg); z-index: 2; }
+.sb-p5-news2 { bottom: 1%; right: 2%; width: 72%; max-height: 50%; transform: rotate(3deg); z-index: 3; }
+.sb-p5-chat { top: 16%; right: -2%; width: 42%; transform: rotate(5deg); z-index: 4; }
 
-/* Halaman 6: Potret Solo Golden Hour + Bunga Peach */
-.sb-p6-hero {
-    top: 50%;
-    left: 50%;
-    width: 84%;
-    max-height: 92%;
-    transform: translate(-50%, -50%) rotate(-1.5deg);
-    z-index: 2;
-}
-.sb-p6-flower {
-    top: 4%;
-    left: 6%;
-    width: 25%;
-    max-height: 25%;
-    transform: rotate(-14deg);
-    z-index: 4;
-}
+/* Halaman 6 */
+.sb-p6-hero { top: 50%; left: 50%; width: 84%; max-height: 92%; transform: translate(-50%, -50%) rotate(-1.5deg); z-index: 2; }
+.sb-p6-flower { top: 4%; left: 6%; width: 25%; max-height: 25%; transform: rotate(-14deg); z-index: 4; }
 
-/* Halaman 7: Duet Foto Klip Warna & Perangko Merah + Bunga Kelopak Pink */
-.sb-p7-top {
-    top: 1%;
-    left: 4%;
-    width: 58%;
-    max-height: 54%;
-    transform: rotate(-4deg);
-    z-index: 2;
-}
-.sb-p7-bot {
-    bottom: 2%;
-    right: 2%;
-    width: 68%;
-    max-height: 50%;
-    transform: rotate(3.5deg);
-    z-index: 3;
-}
-.sb-p7-flower {
-    top: 6%;
-    right: 5%;
-    width: 24%;
-    max-height: 24%;
-    transform: rotate(10deg);
-    z-index: 4;
-}
+/* Halaman 7 */
+.sb-p7-top { top: 1%; left: 4%; width: 58%; max-height: 54%; transform: rotate(-4deg); z-index: 2; }
+.sb-p7-bot { bottom: 2%; right: 2%; width: 68%; max-height: 50%; transform: rotate(3.5deg); z-index: 3; }
+.sb-p7-flower { top: 6%; right: 5%; width: 24%; max-height: 24%; transform: rotate(10deg); z-index: 4; }
 
-/* Halaman 8: Polaroid Pelukan Cermin + Stiker Kucing Buah + Bunga Matahari */
-.sb-p8-polaroid {
-    top: 6%;
-    left: 50%;
-    width: 88%;
-    max-height: 76%;
-    transform: translateX(-50%) rotate(-2deg);
-    z-index: 2;
-}
-.sb-p8-cats {
-    bottom: 2%;
-    right: 4%;
-    width: 38%;
-    max-height: 30%;
-    transform: rotate(4deg);
-    z-index: 3;
-}
-.sb-p8-flower {
-    bottom: 3%;
-    left: 5%;
-    width: 25%;
-    max-height: 25%;
-    transform: rotate(-8deg);
-    z-index: 4;
-}
+/* Halaman 8 */
+.sb-p8-polaroid { top: 6%; left: 50%; width: 88%; max-height: 76%; transform: translateX(-50%) rotate(-2deg); z-index: 2; }
+.sb-p8-cats { bottom: 2%; right: 4%; width: 38%; max-height: 30%; transform: rotate(4deg); z-index: 3; }
+.sb-p8-flower { bottom: 3%; left: 5%; width: 25%; max-height: 25%; transform: rotate(-8deg); z-index: 4; }
 
-/* Halaman 9: Dua Photobooth Strip Berdampingan */
-.sb-p9-strip1 {
-    top: 50%;
-    left: 6%;
-    width: 33%;
-    max-height: 92%;
-    transform: translateY(-50%) rotate(-2.5deg);
-    z-index: 2;
-}
-.sb-p9-strip2 {
-    top: 50%;
-    right: 4%;
-    width: 53%;
-    max-height: 92%;
-    transform: translateY(-50%) rotate(2deg);
-    z-index: 3;
+/* Halaman 9 */
+.sb-p9-strip1 { top: 50%; left: 6%; width: 33%; max-height: 92%; transform: translateY(-50%) rotate(-2.5deg); z-index: 2; }
+.sb-p9-strip2 { top: 50%; right: 4%; width: 53%; max-height: 92%; transform: translateY(-50%) rotate(2deg); z-index: 3; }
+
+/* ============================================================================
+   RESPONSIF LAYAR HP / TABLET
+   ============================================================================ */
+@media (max-width: 780px) {
+    .scrapbook-stage {
+        height: auto;
+        min-height: 0;
+    }
+
+    .scrapbook-book {
+        flex-direction: column;
+    }
+
+    .scrapbook-page {
+        width: 100%;
+        height: auto;
+    }
+
+    .scrapbook-left,
+    .page-left {
+        border-radius: 11px 11px 3px 3px;
+    }
+
+    .scrapbook-right,
+    .page-right {
+        border-radius: 3px 3px 11px 11px;
+    }
+
+    .scrapbook-spine-crease {
+        display: none;
+    }
+
+    .scrapbook-right-inner {
+        height: 330px;
+    }
 }
 
 /* ============================================================================
