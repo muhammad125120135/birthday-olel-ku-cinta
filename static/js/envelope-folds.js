@@ -7,87 +7,87 @@ import { playCurrentTrackDirect } from "./audio-player.js";
 // ============================================================================
 const SCRAPBOOK_PAGES = [
     {
-        chapter: "Chapter 01",
-        date: "12 Desember",
+        chapter: "No. 01",
+        date: "12 . 12 . 2026",
         greeting: "Happy 19th Birthday, Lowfy! 🎂✨",
         paragraphs: [
-            "Selamat ulang tahun yang ke-19 ya, sayang. Rasanya baru kemarin kita banyak bercerita tentang hal-hal kecil, dan hari ini kamu resmi melangkah masuk ke usia baru dengan versi dirimu yang jauh lebih dewasa.",
-            "Di halaman-halaman kecil ini, aku ingin merangkum sedikit cerita, doa, dan potongan kenangan kita sebagai pengingat betapa berharganya kehadiranmu."
+            "Selamat ulang tahun yang ke-19 ya, sayang. Rasanya baru kemarin kita sibuk bertukar cerita soal hal-hal kecil, dan hari ini kamu resmi membuka bab baru dengan versi dirimu yang jauh lebih hangat dan dewasa.",
+            "Di lembar-lembar kecil ini, aku kumpulkan potongan doa, cerita, dan jejak tawa kita sebagai pengingat betapa berharganya kehadiranmu."
         ],
-        footer: "Page 01 • A New Chapter"
+        footer: "entry 01/09 • a brand new chapter"
     },
     {
-        chapter: "Chapter 02",
-        date: "New Beginnings",
+        chapter: "No. 02",
+        date: "New Horizons",
         greeting: "Langkah Baru di Dunia Kuliah 🎓",
         paragraphs: [
-            "Memasuki dunia perkuliahan tentu bukan hal yang mudah. Banyak lingkungan baru, ritme baru, dan hal-hal yang harus kamu pelajari serta sesuaikan dari awal.",
-            "Tapi melihat bagaimana kamu pelan-pelan beradaptasi dan tetap berusaha memberikan yang terbaik di setiap harinya selalu bikin aku kagum."
+            "Memasuki dunia perkuliahan tentu bukan perjalanan yang sederhana. Banyak suasana baru, ritme baru, dan hal-hal asing yang harus kamu pelajari dari nol.",
+            "Tapi melihat caramu pelan-pelan menyesuaikan diri dan tetap berusaha memberi yang terbaik di setiap hari selalu bikin aku diam-diam kagum."
         ],
-        footer: "Page 02 • Growing Every Day"
+        footer: "entry 02/09 • blooming step by step"
     },
     {
-        chapter: "Chapter 03",
-        date: "Through Busy Days",
-        greeting: "Saat Hari Terasa Riwueh & Capek 💭",
+        chapter: "No. 03",
+        date: "Quiet Comfort",
+        greeting: "Saat Hari Terasa Riwueh & Penuh 💭",
         paragraphs: [
-            "Aku tahu ada hari-hari di mana tugas datang bertubi-tubi, kepala terasa penuh, badan capek, atau tiba-tiba muncul rasa ragu sama diri sendiri.",
-            "Kalau hari itu datang, tarik napas sebentar ya. Kamu nggak harus selalu terlihat kuat atau menyelesaikan semuanya sendirian dalam satu waktu."
+            "Aku tahu ada hari-hari ketika tugas datang bertubi-tubi, kepala terasa penuh, badan lelah, atau tiba-tiba muncul ragu pada diri sendiri.",
+            "Kalau hari seperti itu mampir, berhenti sebentar dan tarik napas ya. Kamu nggak harus selalu terlihat kuat atau menanggung semuanya sendirian."
         ],
-        footer: "Page 03 • Take It Slow"
+        footer: "entry 03/09 • breathe & take it slow"
     },
     {
-        chapter: "Chapter 04",
+        chapter: "No. 04",
         date: "Side by Side",
-        greeting: "Ingat, Kamu Nggak Sendirian 🤍",
+        greeting: "Ingat, Kamu Nggak Pernah Sendiri 🤍",
         paragraphs: [
-            "Seberat apa pun hari yang lagi kamu lewati, kamu nggak pernah berjalan sendirian. Ada aku yang selalu siap dengerin cerita randommu, keluh kesahmu, bahkan diamnya kamu sekalipun.",
-            "Kita hadapi pelan-pelan bareng ya, satu langkah demi satu langkah."
+            "Seberat apa pun hari yang sedang kamu lewati, kamu nggak berjalan sendirian. Ada aku yang selalu siap menampung cerita randommu, keluh kesahmu, bahkan diamnya kamu sekalipun.",
+            "Kita lewati pelan-pelan bareng ya, satu langkah demi satu langkah."
         ],
-        footer: "Page 04 • Always With You"
+        footer: "entry 04/09 • always in your corner"
     },
     {
-        chapter: "Chapter 05",
+        chapter: "No. 05",
         date: "Little Laughs",
         greeting: "Menemani di Setiap Suasana 🌸",
         paragraphs: [
-            "Aku ingin selalu ada di sisimu—bukan cuma waktu kita lagi ketawa lepas dan bercanda hal-hal receh, tapi juga waktu kamu butuh tempat bersandar setelah hari yang panjang.",
-            "Semoga tawa-tawa kecil kita selalu cukup buat ngembaliin energi dan senyummu lagi."
+            "Aku ingin selalu ada di sisimu—bukan cuma saat kita tertawa lepas menertawakan hal-hal receh, tapi juga saat kamu butuh bahu untuk bersandar setelah hari yang panjang.",
+            "Semoga tawa-tawa kecil kita selalu cukup untuk memulihkan energi dan senyummu lagi."
         ],
-        footer: "Page 05 • Joy & Comfort"
+        footer: "entry 05/09 • pocket full of joy"
     },
     {
-        chapter: "Chapter 06",
-        date: "So Proud of You",
-        greeting: "Bangga Sama Kamu, Olel ✨",
+        chapter: "No. 06",
+        date: "So Proud",
+        greeting: "Bangga Sekali Sama Kamu, Olel ✨",
         paragraphs: [
-            "Terima kasih sudah bertahan sejauh ini, sudah berjuang melewati banyak hal yang mungkin nggak semua orang tahu.",
-            "Aku bangga sekali sama kamu—sama ketulusanmu, kesabaranmu, dan cara kamu tetap jadi pribadi yang hangat dan cantik luar dalam."
+            "Terima kasih sudah bertahan sejauh ini, sudah melewati banyak hal yang mungkin nggak semua orang tahu beratnya.",
+            "Aku bangga sekali sama kamu—sama ketulusanmu, kesabaranmu, dan caramu tetap menjadi pribadi yang lembut serta cantik luar dalam."
         ],
-        footer: "Page 06 • Truly Proud"
+        footer: "entry 06/09 • genuinely proud of you"
     },
     {
-        chapter: "Chapter 07",
+        chapter: "No. 07",
         date: "19th Wishes",
-        greeting: "Doa & Harapan di Umur 19 🌟",
+        greeting: "Doa & Harapan di Usia 19 🌟",
         paragraphs: [
-            "Di usia 19 tahun ini, semoga semesta selalu berpihak padamu. Semoga setiap langkahmu dimudahkan, kesehatanmu selalu terjaga, dan satu per satu impian yang diam-diam kamu simpan bisa terwujud.",
-            "Semoga kebahagiaan selalu menemukan jalan pulang ke hatimu."
+            "Di umur 19 tahun ini, semoga semesta selalu ramah padamu. Semoga setiap langkahmu dilapangkan, kesehatanmu selalu terjaga, dan satu per satu mimpi yang diam-diam kamu simpan menemukan jalannya.",
+            "Semoga kebahagiaan selalu tahu jalan pulang ke hatimu."
         ],
-        footer: "Page 07 • May All Wishes Bloom"
+        footer: "entry 07/09 • may all wishes bloom"
     },
     {
-        chapter: "Chapter 08",
-        date: "Safe Place",
+        chapter: "No. 08",
+        date: "Safe Harbor",
         greeting: "Tempat Pulang & Pelukan 🫂",
         paragraphs: [
-            "Kapan pun dunia di luar terasa terlalu berisik atau melelahkan, ingat selalu kalau kamu punya tempat pulang yang aman.",
-            "Peluk hangat dari jauh maupun dekat selalu siap buat bikin hatimu tenang lagi."
+            "Kapan pun dunia di luar terasa terlalu bising atau melelahkan, ingat selalu kalau kamu punya rumah yang aman untuk pulang.",
+            "Peluk hangat dari jauh maupun dekat selalu siap bikin hatimu tenang kembali."
         ],
-        footer: "Page 08 • Your Safe Harbor"
+        footer: "entry 08/09 • your safe place"
     },
     {
-        chapter: "Chapter 09",
+        chapter: "No. 09",
         date: "Forever & Always",
         greeting: "Terima Kasih Sudah Lahir di Dunia 💌",
         paragraphs: [
@@ -95,7 +95,7 @@ const SCRAPBOOK_PAGES = [
         ],
         closing: "Happy Birthday once again, Lowfy!",
         signature: "I love you so much, always ♥",
-        footer: "Page 09 • End of Scrapbook"
+        footer: "entry 09/09 • end of scrapbook"
     }
 ];
 

@@ -1,14 +1,14 @@
 /* static/css/letter-paper.css */
 
 /* ============================================================================
-   PERAPIAN HEADER HERO (GAMBAR HEADER DIPERKECIL & PROPORSIONAL)
+   PERAPIAN & KARAKTER TIPOGRAFI HEADER HERO
    ============================================================================ */
 .header-area {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
-    margin-bottom: 18px;
+    gap: 18px;
+    margin-bottom: 20px;
     padding: 0 12px;
     text-align: left;
 }
@@ -47,6 +47,56 @@
 .header-cutout-badge .b2 {
     bottom: 2px;
     right: -6px;
+}
+
+.title-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.edition-badge {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ffd3e8;
+    background: rgba(255, 138, 194, 0.14);
+    border: 1px dashed rgba(255, 174, 214, 0.42);
+    padding: 3px 10px;
+    border-radius: 999px;
+    box-shadow: 0 2px 10px rgba(255, 110, 175, 0.16);
+}
+
+.main-title {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.75rem, 3.6vw, 2.45rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    background: linear-gradient(135deg, #fff9fc 0%, #ffd1e6 52%, #ff94c2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 16px rgba(255, 115, 179, 0.32));
+}
+
+.main-title span {
+    font-style: italic;
+    font-weight: 600;
+}
+
+.header-handwritten-sub {
+    margin: 1px 0 0;
+    font-family: 'Caveat', cursive;
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: #ffb8d9;
+    letter-spacing: 0.02em;
+    transform: rotate(-1deg);
+    opacity: 0.92;
 }
 
 /* ============================================================================
@@ -213,13 +263,13 @@
 }
 
 /* ============================================================================
-   ISI TEKS HALAMAN KIRI
+   ISI TEKS HALAMAN KIRI (KARAKTER TULISAN TANGAN & TINTA VINTAGE)
    ============================================================================ */
 .scrapbook-left-inner {
     position: relative;
     width: 100%;
     height: 100%;
-    padding: 24px 26px 20px 22px;
+    padding: 22px 26px 18px 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -230,26 +280,33 @@
     align-items: center;
     justify-content: space-between;
     padding-bottom: 8px;
-    margin-bottom: 10px;
-    border-bottom: 1px dashed rgba(156, 114, 86, 0.38);
+    margin-bottom: 6px;
+    border-bottom: 1px dashed rgba(156, 114, 86, 0.42);
+    font-family: 'Courier Prime', monospace;
     font-size: 0.72rem;
-    color: #8c5d49;
+    color: #875642;
 }
 
 .scrapbook-chapter-pill {
     padding: 2px 9px;
-    border-radius: 999px;
-    background: rgba(244, 174, 202, 0.32);
-    border: 1px solid rgba(214, 118, 158, 0.35);
-    color: #9e426b;
+    border-radius: 4px;
+    background: rgba(244, 174, 202, 0.28);
+    border: 1px dashed rgba(196, 98, 140, 0.45);
+    color: #8f345d;
+    font-family: 'Courier Prime', monospace;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.66rem;
+    transform: rotate(-1deg);
 }
 
 .scrapbook-date-text {
+    font-family: 'Courier Prime', monospace;
     font-style: italic;
-    opacity: 0.85;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    color: #7d5240;
 }
 
 .scrapbook-text-body {
@@ -261,51 +318,62 @@
 }
 
 .scrapbook-greeting {
-    margin: 0;
-    font-size: 0.94rem;
+    margin: 0 0 2px;
+    align-self: flex-start;
+    font-family: 'Caveat', cursive;
+    font-size: 1.46rem;
     font-weight: 700;
-    color: #7d3656;
-    line-height: 1.4;
+    color: #8c2f58;
+    line-height: 1.18;
+    padding: 0 6px 2px 2px;
+    background: linear-gradient(transparent 58%, rgba(255, 192, 218, 0.45) 58%);
+    transform: rotate(-0.8deg);
 }
 
 .scrapbook-paragraph {
     margin: 0;
+    font-family: 'Lora', Georgia, serif;
     font-size: 0.84rem;
-    line-height: 1.62;
-    color: #463026;
+    line-height: 24px;
+    color: #3d271e;
+    letter-spacing: 0.008em;
 }
 
 .scrapbook-closing-block {
-    margin-top: 6px;
+    margin-top: 4px;
     padding-top: 8px;
-    border-top: 1px dotted rgba(164, 118, 92, 0.36);
+    border-top: 1px dotted rgba(164, 118, 92, 0.42);
 }
 
 .scrapbook-closing-text {
-    margin: 0 0 4px;
-    font-family: "Caveat", "Dancing Script", cursive, sans-serif;
-    font-size: 1.24rem;
+    margin: 0 0 2px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.36rem;
     font-weight: 700;
-    color: #9e3d68;
-    line-height: 1.3;
+    color: #993562;
+    line-height: 1.25;
 }
 
 .scrapbook-signature {
     margin: 0;
-    font-family: "Caveat", "Dancing Script", cursive, sans-serif;
-    font-size: 1.08rem;
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
     font-weight: 700;
-    color: #b84a7a;
+    color: #b54576;
+    transform: rotate(-1.5deg);
+    display: inline-block;
 }
 
 .scrapbook-left-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 8px;
-    border-top: 1px dashed rgba(156, 114, 86, 0.28);
-    font-size: 0.68rem;
-    color: #966a56;
+    padding-top: 7px;
+    border-top: 1px dashed rgba(156, 114, 86, 0.32);
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.67rem;
+    letter-spacing: 0.04em;
+    color: #8f624e;
 }
 
 /* ============================================================================
