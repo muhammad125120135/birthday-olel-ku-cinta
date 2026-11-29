@@ -1,162 +1,295 @@
-import { motionPlay, prefersReducedMotion, EASE_SILKY, stagger } from "./motion-utils.js";
-import { playCurrentTrackDirect } from "./audio-player.js";
-
-let isEnvelopeOpened = false;
+// static/js/envelope-folds.js
 
 // ============================================================================
-// DATA HALAMAN SCRAPBOOK (TEKS 100% UTUH, HANYA DI HALAMAN KIRI)
+// KONTEN HALAMAN KIRI SCRAPBOOK (HALAMAN 1 - 9)
 // ============================================================================
-const SCRAPBOOK_SPREADS = [
+const SCRAPBOOK_PAGES = [
     {
-        tag: "Bagian 01",
-        greeting: "HAIII SAYANG QU YANG SANGAT SANGAT CANTIK DAN LUCU.",
+        chapter: "Chapter 01",
+        date: "12 Desember",
+        greeting: "Happy 19th Birthday, Lowfy! 🎂✨",
         paragraphs: [
-            "HAPPY BIRTHDAY LOWFY! Hari ini, tepatnya di tanggal 12 Desember 2026, kamu uda menyentuh umur 19 tahun looo.. waktu beneran jalan kaya mobil racing aja. Nggak ada rasanya yaa.. sekarang kamu uda nyentuh umur 19, dan itu hampir 20 yaa.. WOW.. beneran uda masuk dalam fase baru di mana kamu uda pelan-pelan mulai menghadapi dunia yang bener-bener jauh lebih luas dari yang kemarin-kemarin."
-        ]
-    },
-    {
-        tag: "Bagian 02 • 1/2",
-        paragraphs: [
-            "Kalo boleh jujur, akhir-akhir ini aku sering banget kepikiran sama kamu. Kaya berat banget nggak sih jalanin hari-hari kamu sekarang? terutama kamu sekarang uda masuk dan mulai adaptasi di kehidupan perkuliahan ini? Aku tau kok kalo dunia kuliah itu nggak semudah yang di bayangin."
-        ]
-    },
-    {
-        tag: "Bagian 02 • 2/2",
-        paragraphs: [
-            "Yang pasti banyak banget hal-hal baru yang mungkin bikin kamu kaget, dari tugas-tugas yang selalu datang tanpa lampu merah, jadwal yang lumayan padat, atau ada beberapa momen di mana kamu kaya ngerasa capek banget mulai dari fisik atau pikiran kamu. Juga kadang mungkin ada hari di mana kamu ngerasa riwueh banget, pengen ngeluh, bahkan kaya kamu mungkin ngerasa meragukan diri kamu sendiri."
-        ]
-    },
-    {
-        tag: "Bagian 03 • 1/2",
-        paragraphs: [
-            "Setiap kali kamu ngerasain hari kamu berat, iki cuma mau kamu ingat satu hal sayang.. kamu nggak sendirian. Iki selalu berharap supaya kamu selalu punya kesabaran dan kesehatan buat jalanin semuanya badai yang datang, yang pastinya bareng sama iki."
-        ]
-    },
-    {
-        tag: "Bagian 03 • 2/2",
-        paragraphs: [
-            "Iki pasti bakal selalu temani hari-hari kamu.. enggak cuman di hari-hari di mana kamu lagi senang atau bahagia, tapi juga di hari-hari kamu dimana lagi capek-capeknya, sedih, atau kamu butuh tempat buat bersandar. Iki bakal selalu terus ada di sisi kamu, dengerin semua cerita kamu tentang apapun itu, dan jalanin semuanya sama-sama sampai tahun-tahun selanjutnya."
-        ]
-    },
-    {
-        tag: "Bagian 04",
-        paragraphs: [
-            "Intinya, iki beneran bangga banget sama kamu, olel. Bangga karena kamu sendiri uda mau berusaha sejauh ini, bangga karena kamu tetap bertahan meskipun kadang rasanya pasti cape dan lelah banget di kamu nya, dan bangga bisa punya pasangan sehebat, sekuat, dan secantik kamu di kondisi apapun."
-        ]
-    },
-    {
-        tag: "Bagian 05",
-        paragraphs: [
-            "Di umur kamu yang uda menyentuh 19 tahun ini, aku selalu doain yang terbaik buat kamu. Semoga apa pun yang kamu mau, semua impian yang diam-diam kamu simpan di dalam hati dan pikiran kamu, dan segala rencana baik yang sedang kamu susun bisa satu per satu tercapai dengan bertahap. Semoga semesta selalu berpihak sama kamu, dan segala hal baik dari orang-orang yang ada di sekitar kamu selalu membawakan hal-hal baik, energi yang positif, dan menyenangkan buat kamu."
-        ]
-    },
-    {
-        tag: "Bagian 06",
-        paragraphs: [
-            "Dan... kalo nanti kamu ketemu sama hari yang rasanya bener-bener buruk atau apes banget, hari di mana semuanya bakal terasa berat banget dan kamu nggak menemukan satu pun hal baik yang ada, jangan pernah kepikiran buat pendam itu sendirian okeyy? Kamu punya tempat pulang yang banyak termasuk aku (harus aku). Walau kamu nggak menemukan hal baiknya, aku bakal kasih kamu seluruh dunia buat peluk kamu se erat-eratnya sampai semua rasa cape dan sedih kamu hilang.. sampai kamu balik merasa aman dan nyaman lagi.."
-        ]
-    },
-    {
-        tag: "Bagian 07 • Penutup",
-        paragraphs: [
-            "Selamat ulang tahun yang ke-19 ya andiyashafa ku cinta. Aku bener-bener terima kasih uda lahir di dunia ini, terima kasih uda bertahan sampai hari ini sampai detik ini, juga terima kasih sudah kasih kesempatan buat iki jadi bagian dari perjalanan hidup kamu."
+            "Selamat ulang tahun yang ke-19 ya, sayang. Rasanya baru kemarin kita banyak bercerita tentang hal-hal kecil, dan hari ini kamu resmi melangkah masuk ke usia baru dengan versi dirimu yang jauh lebih dewasa.",
+            "Di halaman-halaman kecil ini, aku ingin merangkum sedikit cerita, doa, dan potongan kenangan kita sebagai pengingat betapa berharganya kehadiranmu."
         ],
-        closing: {
-            lines: [
-                "Once again, happy 19th birthday, lowfy.",
-                "I love you so much, today, tomorrow, and always. ♥"
-            ],
-            signature: "— Yours, Iki"
-        }
+        footer: "Page 01 • A New Chapter"
+    },
+    {
+        chapter: "Chapter 02",
+        date: "New Beginnings",
+        greeting: "Langkah Baru di Dunia Kuliah 🎓",
+        paragraphs: [
+            "Memasuki dunia perkuliahan tentu bukan hal yang mudah. Banyak lingkungan baru, ritme baru, dan hal-hal yang harus kamu pelajari serta sesuaikan dari awal.",
+            "Tapi melihat bagaimana kamu pelan-pelan beradaptasi dan tetap berusaha memberikan yang terbaik di setiap harinya selalu bikin aku kagum."
+        ],
+        footer: "Page 02 • Growing Every Day"
+    },
+    {
+        chapter: "Chapter 03",
+        date: "Through Busy Days",
+        greeting: "Saat Hari Terasa Riwueh & Capek 💭",
+        paragraphs: [
+            "Aku tahu ada hari-hari di mana tugas datang bertubi-tubi, kepala terasa penuh, badan capek, atau tiba-tiba muncul rasa ragu sama diri sendiri.",
+            "Kalau hari itu datang, tarik napas sebentar ya. Kamu nggak harus selalu terlihat kuat atau menyelesaikan semuanya sendirian dalam satu waktu."
+        ],
+        footer: "Page 03 • Take It Slow"
+    },
+    {
+        chapter: "Chapter 04",
+        date: "Side by Side",
+        greeting: "Ingat, Kamu Nggak Sendirian 🤍",
+        paragraphs: [
+            "Seberat apa pun hari yang lagi kamu lewati, kamu nggak pernah berjalan sendirian. Ada aku yang selalu siap dengerin cerita randommu, keluh kesahmu, bahkan diamnya kamu sekalipun.",
+            "Kita hadapi pelan-pelan bareng ya, satu langkah demi satu langkah."
+        ],
+        footer: "Page 04 • Always With You"
+    },
+    {
+        chapter: "Chapter 05",
+        date: "Little Laughs",
+        greeting: "Menemani di Setiap Suasana 🌸",
+        paragraphs: [
+            "Aku ingin selalu ada di sisimu—bukan cuma waktu kita lagi ketawa lepas dan bercanda hal-hal receh, tapi juga waktu kamu butuh tempat bersandar setelah hari yang panjang.",
+            "Semoga tawa-tawa kecil kita selalu cukup buat ngembaliin energi dan senyummu lagi."
+        ],
+        footer: "Page 05 • Joy & Comfort"
+    },
+    {
+        chapter: "Chapter 06",
+        date: "So Proud of You",
+        greeting: "Bangga Sama Kamu, Olel ✨",
+        paragraphs: [
+            "Terima kasih sudah bertahan sejauh ini, sudah berjuang melewati banyak hal yang mungkin nggak semua orang tahu.",
+            "Aku bangga sekali sama kamu—sama ketulusanmu, kesabaranmu, dan cara kamu tetap jadi pribadi yang hangat dan cantik luar dalam."
+        ],
+        footer: "Page 06 • Truly Proud"
+    },
+    {
+        chapter: "Chapter 07",
+        date: "19th Wishes",
+        greeting: "Doa & Harapan di Umur 19 🌟",
+        paragraphs: [
+            "Di usia 19 tahun ini, semoga semesta selalu berpihak padamu. Semoga setiap langkahmu dimudahkan, kesehatanmu selalu terjaga, dan satu per satu impian yang diam-diam kamu simpan bisa terwujud.",
+            "Semoga kebahagiaan selalu menemukan jalan pulang ke hatimu."
+        ],
+        footer: "Page 07 • May All Wishes Bloom"
+    },
+    {
+        chapter: "Chapter 08",
+        date: "Safe Place",
+        greeting: "Tempat Pulang & Pelukan 🫂",
+        paragraphs: [
+            "Kapan pun dunia di luar terasa terlalu berisik atau melelahkan, ingat selalu kalau kamu punya tempat pulang yang aman.",
+            "Peluk hangat dari jauh maupun dekat selalu siap buat bikin hatimu tenang lagi."
+        ],
+        footer: "Page 08 • Your Safe Harbor"
+    },
+    {
+        chapter: "Chapter 09",
+        date: "Forever & Always",
+        greeting: "Terima Kasih Sudah Lahir di Dunia 💌",
+        paragraphs: [
+            "Terima kasih sudah hadir dan bikin hari-hariku jauh lebih berwarna. Selamat merayakan usiamu yang ke-19, kesayanganku."
+        ],
+        closing: "Happy Birthday once again, Lowfy!",
+        signature: "I love you so much, always ♥",
+        footer: "Page 09 • End of Scrapbook"
     }
 ];
 
-const TOTAL_SPREADS = SCRAPBOOK_SPREADS.length;
+// ============================================================================
+// KOLASE HALAMAN KANAN SCRAPBOOK (HALAMAN 1 - 9 + AKSEN BUNGA)
+// ============================================================================
+const SCRAPBOOK_RIGHT_COLLAGES = [
+    // Halaman 1: Ulang Tahun ke-19 (Lingkaran Sobek + Lego Peri + Chat + Sakura)
+    `
+    <div class="sb-collage sb-layout-1">
+        <img src="static/scrapbook/1.png" alt="Memory 1" class="sb-item sb-p1-a" loading="eager">
+        <img src="static/scrapbook/2.png" alt="Memory 2" class="sb-item sb-p1-b" loading="eager">
+        <img src="static/scrapbook/18.png" alt="Fairy Sticker" class="sb-item sb-p1-fairy" loading="eager">
+        <img src="static/scrapbook/21.png" alt="Chat Sticker" class="sb-item sb-blend-multiply sb-p1-chat" loading="eager">
+        <img src="static/scrapbook/flower-1.png" alt="Sakura Flower" class="sb-item sb-flower sb-p1-flower" loading="eager">
+    </div>
+    `,
+    // Halaman 2: Dunia Kuliah & Adaptasi (Kamera Pink + Foto Klip + Daisy Pink)
+    `
+    <div class="sb-collage sb-layout-2">
+        <img src="static/scrapbook/5.png" alt="Pink Camera" class="sb-item sb-p2-cam" loading="lazy">
+        <img src="static/scrapbook/17.png" alt="Clipped Photo" class="sb-item sb-p2-clip" loading="lazy">
+        <img src="static/scrapbook/flower-3.png" alt="Pink Daisy" class="sb-item sb-flower sb-p2-flower" loading="lazy">
+    </div>
+    `,
+    // Halaman 3: Tugas Padat & Hari Riwueh (Kamera Silver Panik + Toolbar MS Paint)
+    `
+    <div class="sb-collage sb-layout-3">
+        <img src="static/scrapbook/9.png" alt="Silver Camera" class="sb-item sb-p3-cam" loading="lazy">
+        <img src="static/scrapbook/20.png" alt="Paint Toolbar" class="sb-item sb-p3-tool" loading="lazy">
+    </div>
+    `,
+    // Halaman 4: Kamu Nggak Sendirian (Kolase 2x2 Boneka Buah)
+    `
+    <div class="sb-collage sb-layout-4">
+        <img src="static/scrapbook/12.png" alt="Strawberry Frame" class="sb-item sb-p4-f1" loading="lazy">
+        <img src="static/scrapbook/13.png" alt="Apple Frame" class="sb-item sb-p4-f2" loading="lazy">
+        <img src="static/scrapbook/14.png" alt="Dragonfruit Frame" class="sb-item sb-p4-f3" loading="lazy">
+        <img src="static/scrapbook/15.png" alt="Avocado Frame" class="sb-item sb-p4-f4" loading="lazy">
+    </div>
+    `,
+    // Halaman 5: Selalu Menemani (Bingkai Koran Kocak + Chat Bubble)
+    `
+    <div class="sb-collage sb-layout-5">
+        <img src="static/scrapbook/3.png" alt="Newspaper Funny" class="sb-item sb-p5-news1" loading="lazy">
+        <img src="static/scrapbook/4.png" alt="Newspaper Grid" class="sb-item sb-p5-news2" loading="lazy">
+        <img src="static/scrapbook/22.png" alt="Playful Chat" class="sb-item sb-blend-multiply sb-p5-chat" loading="lazy">
+    </div>
+    `,
+    // Halaman 6: Bangga Sama Kamu, Olel (Potret Golden Hour + Bunga Peach)
+    `
+    <div class="sb-collage sb-layout-6">
+        <img src="static/scrapbook/6.png" alt="Golden Hour Portrait" class="sb-item sb-p6-hero" loading="lazy">
+        <img src="static/scrapbook/flower-4.png" alt="Peach Blossom" class="sb-item sb-flower sb-p6-flower" loading="lazy">
+    </div>
+    `,
+    // Halaman 7: Doa & Harapan 19 Tahun (Duet Foto Klip + Bunga Kelopak Pink)
+    `
+    <div class="sb-collage sb-layout-7">
+        <img src="static/scrapbook/7.png" alt="Rainbow Clip" class="sb-item sb-p7-top" loading="lazy">
+        <img src="static/scrapbook/8.png" alt="Red Clip Stamp" class="sb-item sb-p7-bot" loading="lazy">
+        <img src="static/scrapbook/flower-2.png" alt="Soft Pink Flower" class="sb-item sb-flower sb-p7-flower" loading="lazy">
+    </div>
+    `,
+    // Halaman 8: Tempat Pulang & Pelukan (Polaroid Cermin + Kucing Buah + Bunga Matahari)
+    `
+    <div class="sb-collage sb-layout-8">
+        <img src="static/scrapbook/16.png" alt="Mirror Polaroid" class="sb-item sb-p8-polaroid" loading="lazy">
+        <img src="static/scrapbook/19.png" alt="Berry Cats" class="sb-item sb-p8-cats" loading="lazy">
+        <img src="static/scrapbook/flower-5.png" alt="Golden Sunflower" class="sb-item sb-flower sb-p8-flower" loading="lazy">
+    </div>
+    `,
+    // Halaman 9: Penutup (Dua Photobooth Strip Berdampingan)
+    `
+    <div class="sb-collage sb-layout-9">
+        <img src="static/scrapbook/10.png" alt="Blue Photobooth" class="sb-item sb-p9-strip1" loading="lazy">
+        <img src="static/scrapbook/11.png" alt="Serasee Film Strip" class="sb-item sb-p9-strip2" loading="lazy">
+    </div>
+    `
+];
+
+// ============================================================================
+// PEMBANGUN HTML HALAMAN KIRI & KANAN
+// ============================================================================
 let currentSpread = 0;
 let isFlipping = false;
 
 function buildLeftPageHTML(index) {
-    const data = SCRAPBOOK_SPREADS[index];
-    const greetingHTML = data.greeting
-        ? `<p class="scrapbook-greeting">${data.greeting}</p>`
-        : "";
-    const paragraphsHTML = data.paragraphs
-        .map((p) => `<p class="scrapbook-paragraph">${p}</p>`)
+    const page = SCRAPBOOK_PAGES[index];
+    if (!page) return "";
+
+    const paragraphsHTML = page.paragraphs
+        .map((text) => `<p class="scrapbook-paragraph">${text}</p>`)
         .join("");
-    const closingHTML = data.closing
-        ? `<div class="scrapbook-closing-box">
-               <p class="scrapbook-closing-text">${data.closing.lines.join("<br>")}</p>
-               <span class="scrapbook-signature">${data.closing.signature}</span>
+
+    const closingHTML = page.closing
+        ? `<div class="scrapbook-closing-block">
+               <p class="scrapbook-closing-text">${page.closing}</p>
+               <p class="scrapbook-signature">${page.signature || ""}</p>
            </div>`
         : "";
-    const cornerCurl = index > 0 ? '<div class="page-corner-curl"></div>' : "";
 
     return `
-        <div class="page-lace-border"></div>
+        <div class="page-lace-border page-lace-left"></div>
         <div class="scrapbook-left-inner">
             <div class="scrapbook-left-header">
-                <span>12.12.2026</span>
-                <span class="scrapbook-chapter-pill">${data.tag}</span>
+                <span class="scrapbook-chapter-pill">${page.chapter}</span>
+                <span class="scrapbook-date-text">${page.date}</span>
             </div>
             <div class="scrapbook-text-body">
-                ${greetingHTML}
+                <h3 class="scrapbook-greeting">${page.greeting}</h3>
                 ${paragraphsHTML}
                 ${closingHTML}
             </div>
             <div class="scrapbook-left-footer">
-                <span>For Lowfy ♥</span>
-                <span>${index + 1} / ${TOTAL_SPREADS}</span>
+                <span>${page.footer}</span>
+                <span>♥</span>
             </div>
         </div>
-        ${cornerCurl}
     `;
 }
 
 function buildRightPageHTML(index) {
-    // Halaman kanan sengaja dibiarkan kosong dahulu; slot siap diisi desain per halaman nanti
+    const collageContent = SCRAPBOOK_RIGHT_COLLAGES[index] || "";
     return `
         <div class="page-lace-border"></div>
         <div class="scrapbook-right-inner">
-            <div class="scrapbook-right-slot" data-spread="${index + 1}"></div>
+            <div class="scrapbook-right-slot" data-spread="${index + 1}">
+                ${collageContent}
+            </div>
         </div>
         <div class="page-corner-curl"></div>
     `;
 }
 
-function updateScrapbookControlsUI() {
-    const badge = document.getElementById("fold-counter-badge");
-    if (badge) badge.innerText = `Halaman ${currentSpread + 1} / ${TOTAL_SPREADS}`;
-
-    const prevBtn = document.getElementById("btn-prev-fold");
-    const nextBtn = document.getElementById("btn-next-fold");
-    if (prevBtn) prevBtn.disabled = currentSpread <= 0;
-    if (nextBtn) {
-        nextBtn.innerText = currentSpread < TOTAL_SPREADS - 1
-            ? "Berikutnya →"
-            : "Awal Buku ↺";
+function preloadScrapbookImages() {
+    for (let i = 1; i <= 22; i++) {
+        const img = new Image();
+        img.src = `static/scrapbook/${i}.png`;
+    }
+    for (let f = 1; f <= 5; f++) {
+        const flowerImg = new Image();
+        flowerImg.src = `static/scrapbook/flower-${f}.png`;
     }
 }
 
+// ============================================================================
+// RENDER & NAVIGASI FLIPBOOK 3D
+// ============================================================================
+function updateNavigationUI(index) {
+    const total = SCRAPBOOK_PAGES.length;
+    const badge = document.getElementById("scrapbook-page-badge") || document.querySelector(".scrapbook-page-badge");
+    if (badge) {
+        badge.textContent = `${index + 1} / ${total}`;
+    }
+
+    const navButtons = document.querySelectorAll(".scrapbook-controls .btn-scrapbook-nav");
+    const prevBtn = document.getElementById("btn-prev-page") || navButtons[0];
+    const nextBtn = document.getElementById("btn-next-page") || navButtons[1];
+
+    if (prevBtn) prevBtn.disabled = index <= 0;
+    if (nextBtn) nextBtn.disabled = index >= total - 1;
+}
+
 function renderStaticSpread(index) {
-    const baseLeft = document.getElementById("scrapbook-base-left");
-    const baseRight = document.getElementById("scrapbook-base-right");
-    if (baseLeft) baseLeft.innerHTML = buildLeftPageHTML(index);
-    if (baseRight) baseRight.innerHTML = buildRightPageHTML(index);
-    updateScrapbookControlsUI();
+    const leftEl = document.getElementById("scrapbook-left") || document.querySelector(".scrapbook-left");
+    const rightEl = document.getElementById("scrapbook-right") || document.querySelector(".scrapbook-right");
+
+    if (leftEl) leftEl.innerHTML = buildLeftPageHTML(index);
+    if (rightEl) rightEl.innerHTML = buildRightPageHTML(index);
+
+    updateNavigationUI(index);
+}
+
+function getOrCreateFlipLeaf(stageEl) {
+    let leaf = document.getElementById("scrapbook-flip-leaf") || stageEl.querySelector(".scrapbook-flip-leaf");
+    if (!leaf) {
+        leaf = document.createElement("div");
+        leaf.id = "scrapbook-flip-leaf";
+        leaf.className = "scrapbook-flip-leaf";
+        stageEl.appendChild(leaf);
+    }
+    return leaf;
 }
 
 function flipToSpread(targetIndex) {
-    if (isFlipping || targetIndex === currentSpread) return;
-    if (targetIndex < 0 || targetIndex >= TOTAL_SPREADS) return;
+    const total = SCRAPBOOK_PAGES.length;
+    if (isFlipping || targetIndex < 0 || targetIndex >= total || targetIndex === currentSpread) {
+        return;
+    }
 
-    const baseLeft = document.getElementById("scrapbook-base-left");
-    const baseRight = document.getElementById("scrapbook-base-right");
-    const flipLeaf = document.getElementById("scrapbook-flip-leaf");
-    const flipFront = document.getElementById("scrapbook-flip-front");
-    const flipBack = document.getElementById("scrapbook-flip-back");
-    const flipShade = document.getElementById("scrapbook-flip-shade");
+    const stageEl = document.getElementById("scrapbook-stage") || document.querySelector(".scrapbook-stage");
+    const leftEl = document.getElementById("scrapbook-left") || document.querySelector(".scrapbook-left");
+    const rightEl = document.getElementById("scrapbook-right") || document.querySelector(".scrapbook-right");
 
-    if (!baseLeft || !baseRight || !flipLeaf || !flipFront || !flipBack || prefersReducedMotion) {
+    if (!stageEl || !leftEl || !rightEl) {
         currentSpread = targetIndex;
         renderStaticSpread(currentSpread);
         return;
@@ -164,180 +297,121 @@ function flipToSpread(targetIndex) {
 
     isFlipping = true;
     const isForward = targetIndex > currentSpread;
+    const leaf = getOrCreateFlipLeaf(stageEl);
 
     if (isForward) {
-        // Halaman kanan terangkat & membalik 180 derajat ke kiri
-        flipLeaf.style.left = "50%";
-        flipLeaf.style.transformOrigin = "left center";
-        flipLeaf.style.transform = "rotateY(0deg)";
+        // Halaman kanan bawah langsung menampilkan halaman tujuan
+        rightEl.innerHTML = buildRightPageHTML(targetIndex);
 
-        flipFront.className = "flip-face flip-front is-right-style";
-        flipFront.innerHTML = buildRightPageHTML(currentSpread);
+        leaf.innerHTML = `
+            <div class="flip-leaf-face flip-leaf-front scrapbook-page scrapbook-right">
+                ${buildRightPageHTML(currentSpread)}
+            </div>
+            <div class="flip-leaf-face flip-leaf-back scrapbook-page scrapbook-left">
+                ${buildLeftPageHTML(targetIndex)}
+            </div>
+        `;
 
-        flipBack.className = "flip-face flip-back is-left-style";
-        flipBack.innerHTML = buildLeftPageHTML(targetIndex);
+        leaf.style.transition = "none";
+        leaf.style.transform = "rotateY(0deg)";
+        leaf.classList.add("is-active");
 
-        // Siapkan halaman kanan baru di bawah lembar yang sedang terangkat
-        baseRight.innerHTML = buildRightPageHTML(targetIndex);
-        flipLeaf.classList.add("is-flipping");
+        void leaf.offsetWidth; // Force reflow
 
-        if (flipShade) {
-            motionPlay(flipShade, { opacity: [0, 0.55, 0] }, { duration: 0.72, ease: "easeInOut" });
-        }
-
-        const anim = motionPlay(
-            flipLeaf,
-            { rotateY: ["0deg", "-180deg"] },
-            { duration: 0.72, ease: [0.34, 0.04, 0.24, 1] }
-        );
-
-        const finishForward = () => {
-            currentSpread = targetIndex;
-            baseLeft.innerHTML = buildLeftPageHTML(currentSpread);
-            flipLeaf.classList.remove("is-flipping");
-            flipLeaf.style.transform = "";
-            updateScrapbookControlsUI();
-            isFlipping = false;
-        };
-
-        if (anim && anim.finished) {
-            anim.finished.then(finishForward).catch(finishForward);
-        } else {
-            finishForward();
-        }
+        leaf.style.transition = "transform 0.62s cubic-bezier(0.45, 0.05, 0.25, 1)";
+        leaf.style.transform = "rotateY(-180deg)";
     } else {
-        // Halaman kiri terangkat & membalik 180 derajat kembali ke kanan
-        flipLeaf.style.left = "0%";
-        flipLeaf.style.transformOrigin = "right center";
-        flipLeaf.style.transform = "rotateY(0deg)";
+        // Halaman kiri bawah langsung menampilkan halaman sebelumnya
+        leftEl.innerHTML = buildLeftPageHTML(targetIndex);
 
-        flipFront.className = "flip-face flip-front is-left-style";
-        flipFront.innerHTML = buildLeftPageHTML(currentSpread);
+        leaf.innerHTML = `
+            <div class="flip-leaf-face flip-leaf-front scrapbook-page scrapbook-right">
+                ${buildRightPageHTML(targetIndex)}
+            </div>
+            <div class="flip-leaf-face flip-leaf-back scrapbook-page scrapbook-left">
+                ${buildLeftPageHTML(currentSpread)}
+            </div>
+        `;
 
-        flipBack.className = "flip-face flip-back is-right-style";
-        flipBack.innerHTML = buildRightPageHTML(targetIndex);
+        leaf.style.transition = "none";
+        leaf.style.transform = "rotateY(-180deg)";
+        leaf.classList.add("is-active");
 
-        // Siapkan halaman kiri sebelumnya di bawah lembar yang sedang terangkat
-        baseLeft.innerHTML = buildLeftPageHTML(targetIndex);
-        flipLeaf.classList.add("is-flipping");
+        void leaf.offsetWidth; // Force reflow
 
-        if (flipShade) {
-            motionPlay(flipShade, { opacity: [0, 0.55, 0] }, { duration: 0.72, ease: "easeInOut" });
-        }
-
-        const anim = motionPlay(
-            flipLeaf,
-            { rotateY: ["0deg", "180deg"] },
-            { duration: 0.72, ease: [0.34, 0.04, 0.24, 1] }
-        );
-
-        const finishBackward = () => {
-            currentSpread = targetIndex;
-            baseRight.innerHTML = buildRightPageHTML(currentSpread);
-            flipLeaf.classList.remove("is-flipping");
-            flipLeaf.style.transform = "";
-            updateScrapbookControlsUI();
-            isFlipping = false;
-        };
-
-        if (anim && anim.finished) {
-            anim.finished.then(finishBackward).catch(finishBackward);
-        } else {
-            finishBackward();
-        }
+        leaf.style.transition = "transform 0.62s cubic-bezier(0.45, 0.05, 0.25, 1)";
+        leaf.style.transform = "rotateY(0deg)";
     }
+
+    updateNavigationUI(targetIndex);
+
+    setTimeout(() => {
+        currentSpread = targetIndex;
+        renderStaticSpread(currentSpread);
+        leaf.classList.remove("is-active");
+        leaf.style.transition = "none";
+        leaf.innerHTML = "";
+        isFlipping = false;
+    }, 640);
 }
+
+// ============================================================================
+// INISIALISASI & HANDLER INTERAKSI
+// ============================================================================
+export const foldHandlers = {
+    nextPage: () => flipToSpread(currentSpread + 1),
+    prevPage: () => flipToSpread(currentSpread - 1),
+    goToPage: (pageNumber) => flipToSpread(pageNumber - 1)
+};
 
 export function initFolds() {
     renderStaticSpread(currentSpread);
+    setTimeout(preloadScrapbookImages, 600);
 
-    // Dukungan geser (swipe) kiri/kanan pada scrapbook di layar sentuh & mouse
-    const bookEl = document.getElementById("scrapbook-book");
-    if (!bookEl) return;
+    // Kaitkan tombol navigasi jika belum memiliki atribut onclick inline
+    const navButtons = document.querySelectorAll(".scrapbook-controls .btn-scrapbook-nav");
+    const prevBtn = document.getElementById("btn-prev-page") || navButtons[0];
+    const nextBtn = document.getElementById("btn-next-page") || navButtons[1];
 
-    let touchStartX = 0;
-    let touchStartY = 0;
+    if (prevBtn && !prevBtn.hasAttribute("onclick")) {
+        prevBtn.addEventListener("click", () => foldHandlers.prevPage());
+    }
+    if (nextBtn && !nextBtn.hasAttribute("onclick")) {
+        nextBtn.addEventListener("click", () => foldHandlers.nextPage());
+    }
 
-    bookEl.addEventListener("touchstart", (e) => {
-        if (!e.touches || e.touches.length === 0) return;
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-    }, { passive: true });
+    // Navigasi geser (swipe) untuk layar sentuh / HP
+    const stageEl = document.getElementById("scrapbook-stage") || document.querySelector(".scrapbook-stage");
+    if (stageEl) {
+        let touchStartX = 0;
+        let touchStartY = 0;
 
-    bookEl.addEventListener("touchend", (e) => {
-        if (!e.changedTouches || e.changedTouches.length === 0) return;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
+        stageEl.addEventListener(
+            "touchstart",
+            (e) => {
+                if (e.touches.length !== 1) return;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            },
+            { passive: true }
+        );
 
-        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-            if (dx < 0 && currentSpread < TOTAL_SPREADS - 1) {
-                flipToSpread(currentSpread + 1);
-            } else if (dx > 0 && currentSpread > 0) {
-                flipToSpread(currentSpread - 1);
-            }
-        }
-    }, { passive: true });
+        stageEl.addEventListener(
+            "touchend",
+            (e) => {
+                if (e.changedTouches.length !== 1) return;
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                const dy = e.changedTouches[0].clientY - touchStartY;
+
+                if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                    if (dx < 0) {
+                        foldHandlers.nextPage();
+                    } else {
+                        foldHandlers.prevPage();
+                    }
+                }
+            },
+            { passive: true }
+        );
+    }
 }
-
-export const envelopeFoldHandlers = {
-    openGift: (event) => {
-        if (event) event.stopPropagation();
-        if (isEnvelopeOpened) return;
-        isEnvelopeOpened = true;
-
-        const overlay = document.getElementById("envelope-overlay");
-        const main = document.getElementById("main-content");
-        const miniPlayer = document.getElementById("mini-player");
-
-        playCurrentTrackDirect(true);
-
-        motionPlay("#wax-seal", { scale: [1, 1.25, 0], opacity: [1, 1, 0] }, { duration: 0.42, ease: EASE_SILKY });
-        motionPlay("#env-flap-top", { rotateX: [0, 180] }, { duration: 0.7, delay: 0.14, ease: EASE_SILKY });
-
-        setTimeout(() => {
-            const flap = document.getElementById("env-flap-top");
-            if (flap) flap.style.zIndex = "1";
-            motionPlay("#env-letter-peek", { y: [-14, -84] }, { duration: 0.78, ease: EASE_SILKY });
-        }, 340);
-
-        setTimeout(() => {
-            const liftAnim = motionPlay(overlay, { y: ["0%", "-100%"], opacity: [1, 0] }, { duration: 0.95, ease: [0.65, 0, 0.35, 1] });
-            if (liftAnim && liftAnim.finished) {
-                liftAnim.finished.then(() => {
-                    overlay.style.pointerEvents = "none";
-                    overlay.style.display = "none";
-                });
-            } else {
-                overlay.classList.add("opened");
-            }
-
-            main.classList.add("visible");
-            miniPlayer.classList.add("show-player");
-            motionPlay(miniPlayer, { y: [32, 0], opacity: [0, 1] }, { duration: 0.65, ease: EASE_SILKY });
-            motionPlay(".hero-stagger", { opacity: [0, 1], y: [26, 0], scale: [0.97, 1] }, { duration: 0.75, delay: stagger(0.12), ease: EASE_SILKY });
-        }, 1050);
-    },
-    nextSpread: () => {
-        if (currentSpread < TOTAL_SPREADS - 1) {
-            flipToSpread(currentSpread + 1);
-        }
-    },
-    prevSpread: () => {
-        if (currentSpread > 0) {
-            flipToSpread(currentSpread - 1);
-        }
-    },
-    unfoldNext: () => {
-        if (currentSpread < TOTAL_SPREADS - 1) {
-            flipToSpread(currentSpread + 1);
-        } else {
-            flipToSpread(0);
-        }
-    },
-    foldPrev: () => {
-        if (currentSpread > 0) {
-            flipToSpread(currentSpread - 1);
-        }
-    },
-    handleFoldClick: () => {}
-};
