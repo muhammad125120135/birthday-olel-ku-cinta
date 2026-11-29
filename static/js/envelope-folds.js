@@ -3,6 +3,223 @@ import { motionPlay, prefersReducedMotion, EASE_SILKY, stagger } from "./motion-
 import { playCurrentTrackDirect } from "./audio-player.js";
 
 // ============================================================================
+// PENGHAPUS LATAR BELAKANG OTOMATIS (EDGE FLOOD-FILL + ANTI-ALIAS FEATHER)
+// ============================================================================
+const processedCutoutCache = new Map();
+
+function processImageSrcRemoveBackground(src) {
+    if (!src) return Promise.resolve(src);
+    if (processedCutoutCache.has(src)) {
+        return processedCutoutCache.get(src);
+    }
+
+    const promise = new Promise((resolve) => {
+        const img = new Image();
+        img.decoding = "async";
+
+        img.onload = () => {
+            try {
+                const w = img.naturalWidth;
+                const h = img.naturalHeight;
+                if (!w || !h) {
+                    resolve(src);
+                    return;
+                }
+
+                const canvas = document.createElement("canvas");
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext("2d", { willReadFrequently: true });
+                ctx.drawImage(img, 0, 0, w, h);
+
+                const imgData = ctx.getImageData(0, 0, w, h);
+                const data = imgData.data;
+
+                // 1. Periksa piksel tepi: jika sudah transparan (>35%), jangan diubah
+                let transparentBorder = 0;
+                let totalBorder = 0;
+                const borderSamples = [];
+
+                const inspectBorderPixel = (x, y) => {
+                    const idx = (y * w + x) * 4;
+                    const a = data[idx + 3];
+                    totalBorder++;
+                    if (a < 30) {
+                        transparentBorder++;
+                    } else {
+                        borderSamples.push([data[idx], data[idx + 1], data[idx + 2]]);
+                    }
+                };
+
+                for (let x = 0; x < w; x += 2) {
+                    inspectBorderPixel(x, 0);
+                    inspectBorderPixel(x, h - 1);
+                }
+                for (let y = 1; y < h - 1; y += 2) {
+                    inspectBorderPixel(0, y);
+                    inspectBorderPixel(w - 1, y);
+                }
+
+                if (totalBorder > 0 && transparentBorder / totalBorder > 0.35) {
+                    resolve(src);
+                    return;
+                }
+
+                // 2. Deteksi warna latar belakang dominan dari sudut-sudut gambar
+                const corners = [
+                    [0, 0],
+                    [w - 1, 0],
+                    [0, h - 1],
+                    [w - 1, h - 1]
+                ].map(([cx, cy]) => {
+                    const i = (cy * w + cx) * 4;
+                    return { r: data[i], g: data[i + 1], b: data[i + 2], a: data[i + 3] };
+                });
+
+                const colorDist = (r1, g1, b1, r2, g2, b2) =>
+                    Math.hypot(r1 - r2, g1 - g2, b1 - b2);
+
+                // Cari sudut yang warnanya cocok dengan mayoritas sudut lain
+                let bg = null;
+                for (let i = 0; i < corners.length; i++) {
+                    if (corners[i].a < 180) continue;
+                    let matches = 0;
+                    for (let j = 0; j < corners.length; j++) {
+                        if (
+                            corners[j].a >= 180 &&
+                            colorDist(corners[i].r, corners[i].g, corners[i].b, corners[j].r, corners[j].g, corners[j].b) < 42
+                        ) {
+                            matches++;
+                        }
+                    }
+                    if (matches >= 3) {
+                        bg = corners[i];
+                        break;
+                    }
+                }
+
+                // Jika sudut tidak seragam, jangan potong agar foto full-frame tetap aman
+                if (!bg) {
+                    resolve(src);
+                    return;
+                }
+
+                // 3. BFS Flood-Fill dari seluruh tepi luar untuk menghapus background luar
+                const visited = new Uint8Array(w * h);
+                const queue = new Int32Array(w * h);
+                let head = 0;
+                let tail = 0;
+                const HARD_TOL = 46;
+
+                const tryEnqueue = (x, y) => {
+                    const p = y * w + x;
+                    if (visited[p]) return;
+                    const idx = p * 4;
+                    const a = data[idx + 3];
+                    if (a < 25) {
+                        visited[p] = 1;
+                        queue[tail++] = p;
+                        return;
+                    }
+                    const d = colorDist(data[idx], data[idx + 1], data[idx + 2], bg.r, bg.g, bg.b);
+                    if (d <= HARD_TOL) {
+                        visited[p] = 1;
+                        queue[tail++] = p;
+                    }
+                };
+
+                for (let x = 0; x < w; x++) {
+                    tryEnqueue(x, 0);
+                    tryEnqueue(x, h - 1);
+                }
+                for (let y = 1; y < h - 1; y++) {
+                    tryEnqueue(0, y);
+                    tryEnqueue(w - 1, y);
+                }
+
+                while (head < tail) {
+                    const p = queue[head++];
+                    const x = p % w;
+                    const y = (p - x) / w;
+
+                    if (x > 0) tryEnqueue(x - 1, y);
+                    if (x < w - 1) tryEnqueue(x + 1, y);
+                    if (y > 0) tryEnqueue(x, y - 1);
+                    if (y < h - 1) tryEnqueue(x, y + 1);
+                }
+
+                // Jika hampir tidak ada piksel yang terhapus, kembalikan gambar asli
+                if (tail < 16) {
+                    resolve(src);
+                    return;
+                }
+
+                // 4. Jadikan piksel background transparan + haluskan tepi anti-alias (feather)
+                const SOFT_TOL = 82;
+                for (let p = 0; p < w * h; p++) {
+                    const idx = p * 4;
+                    if (visited[p]) {
+                        data[idx + 3] = 0;
+                        continue;
+                    }
+
+                    const x = p % w;
+                    const y = (p - x) / w;
+                    const nearRemoved =
+                        (x > 0 && visited[p - 1]) ||
+                        (x < w - 1 && visited[p + 1]) ||
+                        (y > 0 && visited[p - w]) ||
+                        (y < h - 1 && visited[p + w]);
+
+                    if (nearRemoved) {
+                        const d = colorDist(data[idx], data[idx + 1], data[idx + 2], bg.r, bg.g, bg.b);
+                        if (d < SOFT_TOL) {
+                            const alphaFactor = Math.max(0.08, Math.min(1, (d - 22) / (SOFT_TOL - 22)));
+                            data[idx + 3] = Math.round(data[idx + 3] * alphaFactor);
+                        }
+                    }
+                }
+
+                ctx.putImageData(imgData, 0, 0);
+                canvas.toBlob((blob) => {
+                    if (blob) {
+                        resolve(URL.createObjectURL(blob));
+                    } else {
+                        resolve(src);
+                    }
+                }, "image/png");
+            } catch (_) {
+                // Jika dibuka lewat file:// lokal tanpa server, kembalikan src asli dengan aman
+                resolve(src);
+            }
+        };
+
+        img.onerror = () => resolve(src);
+        img.src = src;
+    });
+
+    processedCutoutCache.set(src, promise);
+    return promise;
+}
+
+function applyCutoutTransparency(container) {
+    if (!container) return;
+    const images = container.querySelectorAll("img.sb-item");
+    images.forEach((imgEl) => {
+        const rawSrc = imgEl.getAttribute("src");
+        if (!rawSrc || rawSrc.startsWith("blob:")) return;
+
+        processImageSrcRemoveBackground(rawSrc).then((cleanUrl) => {
+            if (cleanUrl && cleanUrl !== rawSrc) {
+                imgEl.src = cleanUrl;
+                // Hapus multiply fallback karena background sudah benar-benar transparan
+                imgEl.classList.remove("sb-blend-multiply");
+            }
+        });
+    });
+}
+
+// ============================================================================
 // KONTEN HALAMAN KIRI SCRAPBOOK (HALAMAN 1 - 9)
 // ============================================================================
 const SCRAPBOOK_PAGES = [
@@ -223,14 +440,12 @@ function buildRightPageHTML(index) {
     `;
 }
 
-function preloadScrapbookImages() {
+function preloadAndCleanScrapbookImages() {
     for (let i = 1; i <= 22; i++) {
-        const img = new Image();
-        img.src = `static/scrapbook/${i}.png`;
+        processImageSrcRemoveBackground(`static/scrapbook/${i}.png`);
     }
     for (let f = 1; f <= 5; f++) {
-        const flowerImg = new Image();
-        flowerImg.src = `static/scrapbook/flower-${f}.png`;
+        processImageSrcRemoveBackground(`static/scrapbook/flower-${f}.png`);
     }
 }
 
@@ -254,10 +469,9 @@ function openGift(event) {
         motionPlay(card, { scale: [1, 1.03, 1] }, { duration: 0.45, ease: EASE_SILKY });
     }
 
-    // Putar lagu latar saat segel dibuka
     playCurrentTrackDirect(true);
 
-    // 1. Segel lilin pecah / melepas segel (0 ms)
+    // 1. Segel lilin lepas (0 ms)
     if (seal) {
         seal.classList.add("broken");
         motionPlay(seal, { scale: [1, 1.32, 0], rotate: [0, -10, 18], opacity: [1, 1, 0] }, { duration: 0.34, ease: EASE_SILKY });
@@ -340,7 +554,10 @@ function renderStaticSpread(index) {
     const rightEl = document.getElementById("scrapbook-base-right");
 
     if (leftEl) leftEl.innerHTML = buildLeftPageHTML(index);
-    if (rightEl) rightEl.innerHTML = buildRightPageHTML(index);
+    if (rightEl) {
+        rightEl.innerHTML = buildRightPageHTML(index);
+        applyCutoutTransparency(rightEl);
+    }
 
     updateNavigationUI(index);
 }
@@ -380,7 +597,11 @@ function flipToSpread(targetIndex) {
 
     if (isForward) {
         rightEl.innerHTML = buildRightPageHTML(targetIndex);
+        applyCutoutTransparency(rightEl);
+
         frontEl.innerHTML = buildRightPageHTML(currentSpread);
+        applyCutoutTransparency(frontEl);
+
         backEl.innerHTML = buildLeftPageHTML(targetIndex);
 
         leafEl.style.transition = "none";
@@ -393,7 +614,10 @@ function flipToSpread(targetIndex) {
         leafEl.style.transform = "rotateY(-180deg)";
     } else {
         leftEl.innerHTML = buildLeftPageHTML(targetIndex);
+
         frontEl.innerHTML = buildRightPageHTML(targetIndex);
+        applyCutoutTransparency(frontEl);
+
         backEl.innerHTML = buildLeftPageHTML(currentSpread);
 
         leafEl.style.transition = "none";
@@ -444,7 +668,7 @@ export const envelopeFoldHandlers = {
 
 export function initFolds() {
     renderStaticSpread(currentSpread);
-    setTimeout(preloadScrapbookImages, 600);
+    setTimeout(preloadAndCleanScrapbookImages, 350);
 
     // Navigasi geser (swipe) untuk layar sentuh / HP
     const bookEl = document.getElementById("scrapbook-book");
