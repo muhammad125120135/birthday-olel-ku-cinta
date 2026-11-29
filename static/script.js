@@ -9,16 +9,6 @@ import { initFolds, envelopeFoldHandlers } from "./js/envelope-folds.js";
 import { jarHandlers } from "./js/jar-notes.js";
 import { initSurprises, surpriseHandlers } from "./js/surprises.js";
 
-// Preload aset ikon tombol
-[
-    "static/tombol play.png",
-    "static/tombol pouse.png",
-    "static/play.png",
-    "static/puse.png"
-].forEach((src) => {
-    const img = new Image();
-    img.src = src;
-});
 
 // Inisialisasi scroll, float, dan gesture global
 if (!prefersReducedMotion) {
