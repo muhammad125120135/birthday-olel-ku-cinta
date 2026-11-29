@@ -1,4 +1,6 @@
 // static/js/envelope-folds.js
+import { motionPlay, prefersReducedMotion, EASE_SILKY, stagger } from "./motion-utils.js";
+import { playCurrentTrackDirect } from "./audio-player.js";
 
 // ============================================================================
 // KONTEN HALAMAN KIRI SCRAPBOOK (HALAMAN 1 - 9)
@@ -176,8 +178,9 @@ const SCRAPBOOK_RIGHT_COLLAGES = [
 ];
 
 // ============================================================================
-// PEMBANGUN HTML HALAMAN KIRI & KANAN
+// STATE & PEMBANGUN HTML HALAMAN KIRI / KANAN
 // ============================================================================
+let isEnvelopeOpened = false;
 let currentSpread = 0;
 let isFlipping = false;
 
@@ -241,42 +244,85 @@ function preloadScrapbookImages() {
 }
 
 // ============================================================================
-// RENDER & NAVIGASI FLIPBOOK 3D
+// BUKA AMPLOP UTAMA (openGift)
+// ============================================================================
+function openGift() {
+    if (isEnvelopeOpened) return;
+    isEnvelopeOpened = true;
+
+    const overlay = document.getElementById("envelope-overlay");
+    const card = document.getElementById("envelope-card");
+    const mainContent = document.getElementById("main-content");
+
+    if (card) {
+        card.classList.add("opening");
+        motionPlay(card, { scale: [1, 1.035, 0.99] }, { duration: 0.55, ease: EASE_SILKY });
+    }
+
+    // Putar lagu latar secara halus saat amplop dibuka
+    playCurrentTrackDirect(true);
+
+    setTimeout(() => {
+        if (overlay) {
+            overlay.classList.add("opened");
+        }
+        if (mainContent) {
+            mainContent.classList.add("visible");
+            const headerItems = mainContent.querySelectorAll(".header-area .motion-item");
+            if (headerItems.length > 0) {
+                motionPlay(
+                    headerItems,
+                    { opacity: [0, 1], y: [20, 0], scale: [0.97, 1] },
+                    { duration: 0.7, delay: stagger(0.1), ease: EASE_SILKY }
+                );
+            }
+        }
+
+        // Sembunyikan overlay sepenuhnya setelah transisi fade selesai
+        setTimeout(() => {
+            if (overlay) {
+                overlay.style.display = "none";
+            }
+        }, 950);
+    }, 760);
+}
+
+// ============================================================================
+// RENDER & NAVIGASI FLIPBOOK 3D SCRAPBOOK
 // ============================================================================
 function updateNavigationUI(index) {
     const total = SCRAPBOOK_PAGES.length;
-    const badge = document.getElementById("scrapbook-page-badge") || document.querySelector(".scrapbook-page-badge");
+
+    const badge = document.getElementById("fold-step-badge");
     if (badge) {
-        badge.textContent = `${index + 1} / ${total}`;
+        badge.textContent = `Halaman ${index + 1} / ${total}`;
     }
 
-    const navButtons = document.querySelectorAll(".scrapbook-controls .btn-scrapbook-nav");
-    const prevBtn = document.getElementById("btn-prev-page") || navButtons[0];
-    const nextBtn = document.getElementById("btn-next-page") || navButtons[1];
+    const progressFill = document.getElementById("fold-progress-fill");
+    if (progressFill) {
+        progressFill.style.width = `${((index + 1) / total) * 100}%`;
+    }
 
-    if (prevBtn) prevBtn.disabled = index <= 0;
-    if (nextBtn) nextBtn.disabled = index >= total - 1;
+    const prevBtn = document.getElementById("btn-prev-fold");
+    const nextBtn = document.getElementById("btn-next-fold");
+
+    if (prevBtn) {
+        prevBtn.disabled = index <= 0;
+    }
+    if (nextBtn) {
+        nextBtn.disabled = index >= total - 1;
+        nextBtn.textContent = index >= total - 1 ? "Selesai ♥" : "Selanjutnya →";
+    }
 }
 
 function renderStaticSpread(index) {
-    const leftEl = document.getElementById("scrapbook-left") || document.querySelector(".scrapbook-left");
-    const rightEl = document.getElementById("scrapbook-right") || document.querySelector(".scrapbook-right");
+    const leftEl = document.getElementById("scrapbook-base-left");
+    const rightEl = document.getElementById("scrapbook-base-right");
 
     if (leftEl) leftEl.innerHTML = buildLeftPageHTML(index);
     if (rightEl) rightEl.innerHTML = buildRightPageHTML(index);
 
     updateNavigationUI(index);
-}
-
-function getOrCreateFlipLeaf(stageEl) {
-    let leaf = document.getElementById("scrapbook-flip-leaf") || stageEl.querySelector(".scrapbook-flip-leaf");
-    if (!leaf) {
-        leaf = document.createElement("div");
-        leaf.id = "scrapbook-flip-leaf";
-        leaf.className = "scrapbook-flip-leaf";
-        stageEl.appendChild(leaf);
-    }
-    return leaf;
 }
 
 function flipToSpread(targetIndex) {
@@ -285,62 +331,54 @@ function flipToSpread(targetIndex) {
         return;
     }
 
-    const stageEl = document.getElementById("scrapbook-stage") || document.querySelector(".scrapbook-stage");
-    const leftEl = document.getElementById("scrapbook-left") || document.querySelector(".scrapbook-left");
-    const rightEl = document.getElementById("scrapbook-right") || document.querySelector(".scrapbook-right");
+    const bookEl = document.getElementById("scrapbook-book");
+    const leftEl = document.getElementById("scrapbook-base-left");
+    const rightEl = document.getElementById("scrapbook-base-right");
+    const leafEl = document.getElementById("scrapbook-flip-leaf");
+    const frontEl = document.getElementById("flip-leaf-front");
+    const backEl = document.getElementById("flip-leaf-back");
 
-    if (!stageEl || !leftEl || !rightEl) {
+    const isMobileStack = window.innerWidth <= 780 || prefersReducedMotion;
+
+    // Mode HP (1 kolom vertikal) atau Reduced Motion: transisi halus tanpa leaf 3D tersembunyi
+    if (isMobileStack || !bookEl || !leftEl || !rightEl || !leafEl || !frontEl || !backEl) {
+        isFlipping = true;
         currentSpread = targetIndex;
         renderStaticSpread(currentSpread);
+
+        if (!prefersReducedMotion && leftEl && rightEl) {
+            const slideDir = targetIndex > currentSpread ? 14 : -14;
+            motionPlay([leftEl, rightEl], { opacity: [0.35, 1], x: [slideDir, 0] }, { duration: 0.36, ease: EASE_SILKY });
+        }
+
+        setTimeout(() => {
+            isFlipping = false;
+        }, 320);
         return;
     }
 
     isFlipping = true;
     const isForward = targetIndex > currentSpread;
-    const leaf = getOrCreateFlipLeaf(stageEl);
+
+    bookEl.classList.add("is-flipping");
+    leafEl.classList.remove("flipping-forward", "flipping-backward");
 
     if (isForward) {
         // Halaman kanan bawah langsung menampilkan halaman tujuan
         rightEl.innerHTML = buildRightPageHTML(targetIndex);
+        frontEl.innerHTML = buildRightPageHTML(currentSpread);
+        backEl.innerHTML = buildLeftPageHTML(targetIndex);
 
-        leaf.innerHTML = `
-            <div class="flip-leaf-face flip-leaf-front scrapbook-page scrapbook-right">
-                ${buildRightPageHTML(currentSpread)}
-            </div>
-            <div class="flip-leaf-face flip-leaf-back scrapbook-page scrapbook-left">
-                ${buildLeftPageHTML(targetIndex)}
-            </div>
-        `;
-
-        leaf.style.transition = "none";
-        leaf.style.transform = "rotateY(0deg)";
-        leaf.classList.add("is-active");
-
-        void leaf.offsetWidth; // Force reflow
-
-        leaf.style.transition = "transform 0.62s cubic-bezier(0.45, 0.05, 0.25, 1)";
-        leaf.style.transform = "rotateY(-180deg)";
+        void leafEl.offsetWidth; // Force reflow agar keyframe CSS mulai dari 0deg
+        leafEl.classList.add("flipping-forward");
     } else {
         // Halaman kiri bawah langsung menampilkan halaman sebelumnya
         leftEl.innerHTML = buildLeftPageHTML(targetIndex);
+        frontEl.innerHTML = buildRightPageHTML(targetIndex);
+        backEl.innerHTML = buildLeftPageHTML(currentSpread);
 
-        leaf.innerHTML = `
-            <div class="flip-leaf-face flip-leaf-front scrapbook-page scrapbook-right">
-                ${buildRightPageHTML(targetIndex)}
-            </div>
-            <div class="flip-leaf-face flip-leaf-back scrapbook-page scrapbook-left">
-                ${buildLeftPageHTML(currentSpread)}
-            </div>
-        `;
-
-        leaf.style.transition = "none";
-        leaf.style.transform = "rotateY(-180deg)";
-        leaf.classList.add("is-active");
-
-        void leaf.offsetWidth; // Force reflow
-
-        leaf.style.transition = "transform 0.62s cubic-bezier(0.45, 0.05, 0.25, 1)";
-        leaf.style.transform = "rotateY(0deg)";
+        void leafEl.offsetWidth; // Force reflow agar keyframe CSS mulai dari -180deg
+        leafEl.classList.add("flipping-backward");
     }
 
     updateNavigationUI(targetIndex);
@@ -348,19 +386,32 @@ function flipToSpread(targetIndex) {
     setTimeout(() => {
         currentSpread = targetIndex;
         renderStaticSpread(currentSpread);
-        leaf.classList.remove("is-active");
-        leaf.style.transition = "none";
-        leaf.innerHTML = "";
+
+        leafEl.classList.remove("flipping-forward", "flipping-backward");
+        frontEl.innerHTML = "";
+        backEl.innerHTML = "";
+        bookEl.classList.remove("is-flipping");
         isFlipping = false;
-    }, 640);
+    }, 830);
 }
 
 // ============================================================================
-// INISIALISASI & HANDLER INTERAKSI
+// HANDLER GLOBAL & INISIALISASI
 // ============================================================================
-export const foldHandlers = {
-    nextPage: () => flipToSpread(currentSpread + 1),
-    prevPage: () => flipToSpread(currentSpread - 1),
+function foldPrev() {
+    flipToSpread(currentSpread - 1);
+}
+
+function unfoldNext() {
+    flipToSpread(currentSpread + 1);
+}
+
+export const envelopeFoldHandlers = {
+    openGift,
+    foldPrev,
+    unfoldNext,
+    nextPage: unfoldNext,
+    prevPage: foldPrev,
     goToPage: (pageNumber) => flipToSpread(pageNumber - 1)
 };
 
@@ -368,25 +419,13 @@ export function initFolds() {
     renderStaticSpread(currentSpread);
     setTimeout(preloadScrapbookImages, 600);
 
-    // Kaitkan tombol navigasi jika belum memiliki atribut onclick inline
-    const navButtons = document.querySelectorAll(".scrapbook-controls .btn-scrapbook-nav");
-    const prevBtn = document.getElementById("btn-prev-page") || navButtons[0];
-    const nextBtn = document.getElementById("btn-next-page") || navButtons[1];
-
-    if (prevBtn && !prevBtn.hasAttribute("onclick")) {
-        prevBtn.addEventListener("click", () => foldHandlers.prevPage());
-    }
-    if (nextBtn && !nextBtn.hasAttribute("onclick")) {
-        nextBtn.addEventListener("click", () => foldHandlers.nextPage());
-    }
-
     // Navigasi geser (swipe) untuk layar sentuh / HP
-    const stageEl = document.getElementById("scrapbook-stage") || document.querySelector(".scrapbook-stage");
-    if (stageEl) {
+    const bookEl = document.getElementById("scrapbook-book");
+    if (bookEl) {
         let touchStartX = 0;
         let touchStartY = 0;
 
-        stageEl.addEventListener(
+        bookEl.addEventListener(
             "touchstart",
             (e) => {
                 if (e.touches.length !== 1) return;
@@ -396,7 +435,7 @@ export function initFolds() {
             { passive: true }
         );
 
-        stageEl.addEventListener(
+        bookEl.addEventListener(
             "touchend",
             (e) => {
                 if (e.changedTouches.length !== 1) return;
@@ -405,13 +444,29 @@ export function initFolds() {
 
                 if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
                     if (dx < 0) {
-                        foldHandlers.nextPage();
+                        unfoldNext();
                     } else {
-                        foldHandlers.prevPage();
+                        foldPrev();
                     }
                 }
             },
             { passive: true }
         );
     }
+
+    // Navigasi tombol panah keyboard (← / →) setelah amplop dibuka
+    document.addEventListener("keydown", (e) => {
+        if (!isEnvelopeOpened) return;
+        const activeTag = document.activeElement ? document.activeElement.tagName : "";
+        if (activeTag === "TEXTAREA" || activeTag === "INPUT") return;
+
+        const modal = document.getElementById("modal");
+        if (modal && modal.classList.contains("show")) return;
+
+        if (e.key === "ArrowRight") {
+            unfoldNext();
+        } else if (e.key === "ArrowLeft") {
+            foldPrev();
+        }
+    });
 }
