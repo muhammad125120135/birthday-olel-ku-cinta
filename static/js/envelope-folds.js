@@ -3,210 +3,7 @@ import { motionPlay, prefersReducedMotion, EASE_SILKY, stagger } from "./motion-
 import { playCurrentTrackDirect } from "./audio-player.js";
 
 // ============================================================================
-// PENGHAPUS LATAR BELAKANG OTOMATIS (RINGAN & ON-DEMAND PER HALAMAN)
-// ============================================================================
-const processedCutoutCache = new Map();
-
-function processImageSrcRemoveBackground(src) {
-    if (!src) return Promise.resolve(src);
-    if (processedCutoutCache.has(src)) {
-        return processedCutoutCache.get(src);
-    }
-
-    const promise = new Promise((resolve) => {
-        const img = new Image();
-        img.decoding = "async";
-
-        img.onload = () => {
-            try {
-                const origW = img.naturalWidth;
-                const origH = img.naturalHeight;
-                if (!origW || !origH) {
-                    resolve(src);
-                    return;
-                }
-
-                // Batasi resolusi kanvas pemrosesan maksimal 680px agar CPU tetap ringan & cepat
-                const maxDim = 680;
-                const scale = Math.min(1, maxDim / Math.max(origW, origH));
-                const w = Math.max(1, Math.round(origW * scale));
-                const h = Math.max(1, Math.round(origH * scale));
-
-                const canvas = document.createElement("canvas");
-                canvas.width = w;
-                canvas.height = h;
-                const ctx = canvas.getContext("2d", { willReadFrequently: true });
-                ctx.drawImage(img, 0, 0, w, h);
-
-                const imgData = ctx.getImageData(0, 0, w, h);
-                const data = imgData.data;
-
-                // 1. Jika tepi gambar sudah transparan (>35%), langsung pakai aslinya
-                let transparentBorder = 0;
-                let totalBorder = 0;
-                const inspectBorder = (x, y) => {
-                    totalBorder++;
-                    if (data[(y * w + x) * 4 + 3] < 30) transparentBorder++;
-                };
-
-                for (let x = 0; x < w; x += 2) {
-                    inspectBorder(x, 0);
-                    inspectBorder(x, h - 1);
-                }
-                for (let y = 1; y < h - 1; y += 2) {
-                    inspectBorder(0, y);
-                    inspectBorder(w - 1, y);
-                }
-
-                if (totalBorder > 0 && transparentBorder / totalBorder > 0.35) {
-                    resolve(src);
-                    return;
-                }
-
-                // 2. Cek keseragaman warna pada 4 sudut gambar
-                const corners = [
-                    [0, 0],
-                    [w - 1, 0],
-                    [0, h - 1],
-                    [w - 1, h - 1]
-                ].map(([cx, cy]) => {
-                    const i = (cy * w + cx) * 4;
-                    return { r: data[i], g: data[i + 1], b: data[i + 2], a: data[i + 3] };
-                });
-
-                const colorDist = (r1, g1, b1, r2, g2, b2) =>
-                    Math.hypot(r1 - r2, g1 - g2, b1 - b2);
-
-                let bg = null;
-                for (let i = 0; i < corners.length; i++) {
-                    if (corners[i].a < 180) continue;
-                    let matches = 0;
-                    for (let j = 0; j < corners.length; j++) {
-                        if (
-                            corners[j].a >= 180 &&
-                            colorDist(corners[i].r, corners[i].g, corners[i].b, corners[j].r, corners[j].g, corners[j].b) < 42
-                        ) {
-                            matches++;
-                        }
-                    }
-                    if (matches >= 3) {
-                        bg = corners[i];
-                        break;
-                    }
-                }
-
-                if (!bg) {
-                    resolve(src);
-                    return;
-                }
-
-                // 3. BFS Flood-Fill dari tepi luar
-                const visited = new Uint8Array(w * h);
-                const queue = new Int32Array(w * h);
-                let head = 0;
-                let tail = 0;
-                const HARD_TOL = 46;
-
-                const tryEnqueue = (x, y) => {
-                    const p = y * w + x;
-                    if (visited[p]) return;
-                    const idx = p * 4;
-                    if (data[idx + 3] < 25) {
-                        visited[p] = 1;
-                        queue[tail++] = p;
-                        return;
-                    }
-                    if (colorDist(data[idx], data[idx + 1], data[idx + 2], bg.r, bg.g, bg.b) <= HARD_TOL) {
-                        visited[p] = 1;
-                        queue[tail++] = p;
-                    }
-                };
-
-                for (let x = 0; x < w; x++) {
-                    tryEnqueue(x, 0);
-                    tryEnqueue(x, h - 1);
-                }
-                for (let y = 1; y < h - 1; y++) {
-                    tryEnqueue(0, y);
-                    tryEnqueue(w - 1, y);
-                }
-
-                while (head < tail) {
-                    const p = queue[head++];
-                    const x = p % w;
-                    const y = (p - x) / w;
-
-                    if (x > 0) tryEnqueue(x - 1, y);
-                    if (x < w - 1) tryEnqueue(x + 1, y);
-                    if (y > 0) tryEnqueue(x, y - 1);
-                    if (y < h - 1) tryEnqueue(x, y + 1);
-                }
-
-                if (tail < 16) {
-                    resolve(src);
-                    return;
-                }
-
-                // 4. Transparansi background + pelembutan tepi anti-alias
-                const SOFT_TOL = 82;
-                for (let p = 0; p < w * h; p++) {
-                    const idx = p * 4;
-                    if (visited[p]) {
-                        data[idx + 3] = 0;
-                        continue;
-                    }
-
-                    const x = p % w;
-                    const y = (p - x) / w;
-                    const nearRemoved =
-                        (x > 0 && visited[p - 1]) ||
-                        (x < w - 1 && visited[p + 1]) ||
-                        (y > 0 && visited[p - w]) ||
-                        (y < h - 1 && visited[p + w]);
-
-                    if (nearRemoved) {
-                        const d = colorDist(data[idx], data[idx + 1], data[idx + 2], bg.r, bg.g, bg.b);
-                        if (d < SOFT_TOL) {
-                            const alphaFactor = Math.max(0.08, Math.min(1, (d - 22) / (SOFT_TOL - 22)));
-                            data[idx + 3] = Math.round(data[idx + 3] * alphaFactor);
-                        }
-                    }
-                }
-
-                ctx.putImageData(imgData, 0, 0);
-                canvas.toBlob((blob) => {
-                    resolve(blob ? URL.createObjectURL(blob) : src);
-                }, "image/png");
-            } catch (_) {
-                resolve(src);
-            }
-        };
-
-        img.onerror = () => resolve(src);
-        img.src = src;
-    });
-
-    processedCutoutCache.set(src, promise);
-    return promise;
-}
-
-function applyCutoutTransparency(container) {
-    if (!container) return;
-    container.querySelectorAll("img.sb-item").forEach((imgEl) => {
-        const rawSrc = imgEl.getAttribute("src");
-        if (!rawSrc || rawSrc.startsWith("blob:")) return;
-
-        processImageSrcRemoveBackground(rawSrc).then((cleanUrl) => {
-            if (cleanUrl && cleanUrl !== rawSrc) {
-                imgEl.src = cleanUrl;
-                imgEl.classList.remove("sb-blend-multiply");
-            }
-        });
-    });
-}
-
-// ============================================================================
-// KONTEN HALAMAN KIRI & KOLASE KANAN SCRAPBOOK (HALAMAN 1 - 9)
+// KONTEN HALAMAN KIRI SCRAPBOOK (HALAMAN 1 - 9)
 // ============================================================================
 const SCRAPBOOK_PAGES = [
     {
@@ -302,13 +99,16 @@ const SCRAPBOOK_PAGES = [
     }
 ];
 
+// ============================================================================
+// KOLASE HALAMAN KANAN SCRAPBOOK (HALAMAN 1 - 9 + AKSEN BUNGA)
+// ============================================================================
 const SCRAPBOOK_RIGHT_COLLAGES = [
     `
     <div class="sb-collage sb-layout-1">
         <img src="static/scrapbook/1.png" alt="Memory 1" class="sb-item sb-p1-a" loading="eager">
         <img src="static/scrapbook/2.png" alt="Memory 2" class="sb-item sb-p1-b" loading="eager">
         <img src="static/scrapbook/18.png" alt="Fairy Sticker" class="sb-item sb-p1-fairy" loading="eager">
-        <img src="static/scrapbook/21.png" alt="Chat Sticker" class="sb-item sb-blend-multiply sb-p1-chat" loading="eager">
+        <img src="static/scrapbook/21.png" alt="Chat Sticker" class="sb-item sb-p1-chat" loading="eager">
         <img src="static/scrapbook/flower-1.png" alt="Sakura Flower" class="sb-item sb-flower sb-p1-flower" loading="eager">
     </div>
     `,
@@ -337,7 +137,7 @@ const SCRAPBOOK_RIGHT_COLLAGES = [
     <div class="sb-collage sb-layout-5">
         <img src="static/scrapbook/3.png" alt="Newspaper Funny" class="sb-item sb-p5-news1" loading="lazy">
         <img src="static/scrapbook/4.png" alt="Newspaper Grid" class="sb-item sb-p5-news2" loading="lazy">
-        <img src="static/scrapbook/22.png" alt="Playful Chat" class="sb-item sb-blend-multiply sb-p5-chat" loading="lazy">
+        <img src="static/scrapbook/22.png" alt="Playful Chat" class="sb-item sb-p5-chat" loading="lazy">
     </div>
     `,
     `
@@ -380,14 +180,26 @@ const PAGE_IMAGE_MAP = [
     ["static/scrapbook/10.png", "static/scrapbook/11.png"]
 ];
 
+const preloadedImages = new Set();
+
 function prefetchAdjacentSpread(index) {
     const nextList = PAGE_IMAGE_MAP[index + 1];
     if (!nextList) return;
-    const run = () => nextList.forEach((src) => processImageSrcRemoveBackground(src));
+
+    const run = () => {
+        nextList.forEach((src) => {
+            if (preloadedImages.has(src)) return;
+            preloadedImages.add(src);
+            const img = new Image();
+            img.decoding = "async";
+            img.src = src;
+        });
+    };
+
     if ("requestIdleCallback" in window) {
-        window.requestIdleCallback(run, { timeout: 1200 });
+        window.requestIdleCallback(run, { timeout: 1000 });
     } else {
-        setTimeout(run, 400);
+        setTimeout(run, 300);
     }
 }
 
@@ -511,7 +323,6 @@ function openGift(event) {
             }
         }
 
-        // Siapkan halaman 2 setelah amplop terbuka
         prefetchAdjacentSpread(currentSpread);
 
         setTimeout(() => {
@@ -548,10 +359,7 @@ function renderStaticSpread(index) {
     const rightEl = document.getElementById("scrapbook-base-right");
 
     if (leftEl) leftEl.innerHTML = buildLeftPageHTML(index);
-    if (rightEl) {
-        rightEl.innerHTML = buildRightPageHTML(index);
-        applyCutoutTransparency(rightEl);
-    }
+    if (rightEl) rightEl.innerHTML = buildRightPageHTML(index);
 
     updateNavigationUI(index);
 }
@@ -592,11 +400,7 @@ function flipToSpread(targetIndex) {
 
     if (isForward) {
         rightEl.innerHTML = buildRightPageHTML(targetIndex);
-        applyCutoutTransparency(rightEl);
-
         frontEl.innerHTML = buildRightPageHTML(currentSpread);
-        applyCutoutTransparency(frontEl);
-
         backEl.innerHTML = buildLeftPageHTML(targetIndex);
 
         leafEl.style.transition = "none";
@@ -609,10 +413,7 @@ function flipToSpread(targetIndex) {
         leafEl.style.transform = "rotateY(-180deg)";
     } else {
         leftEl.innerHTML = buildLeftPageHTML(targetIndex);
-
         frontEl.innerHTML = buildRightPageHTML(targetIndex);
-        applyCutoutTransparency(frontEl);
-
         backEl.innerHTML = buildLeftPageHTML(currentSpread);
 
         leafEl.style.transition = "none";
@@ -663,7 +464,6 @@ export const envelopeFoldHandlers = {
 };
 
 export function initFolds() {
-    // Hanya muat & proses halaman pertama saat inisialisasi agar loading awal instan
     renderStaticSpread(currentSpread);
 
     const bookEl = document.getElementById("scrapbook-book");
