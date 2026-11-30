@@ -301,8 +301,8 @@ export function initFireflies() {
             growing: Math.random() > 0.5,
             size: Math.round((Math.random() * 5 + 8) * (0.75 + depth * 0.35)),
             char: FIREFLY_CHARS[Math.floor(Math.random() * FIREFLY_CHARS.length)],
-            color: Math.random() > 0.45 ? "rgb(255, 148, 200)" : "rgb(255, 228, 150)",
-            glow: Math.random() > 0.45 ? "rgba(255, 126, 179, 0.75)" : "rgba(255, 215, 120, 0.75)"
+            color: Math.random() > 0.45 ? "rgb(126, 179, 255)" : "rgb(190, 227, 240)",
+            glow: Math.random() > 0.45 ? "rgba(91, 141, 238, 0.72)" : "rgba(190, 227, 240, 0.72)"
         };
     });
 

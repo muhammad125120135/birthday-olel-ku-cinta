@@ -25,11 +25,11 @@ let analyserNode = null;
 let rmsBuffer = null;
 
 const playlist = [
-    { title: "24/7", artist: "Romaria", filename: "romaria.mp3", cover: "🌸", bg: "rgba(255, 126, 179, 0.25)" },
-    { title: "Remaja", artist: "HIVI!", filename: "remaja.mp3", cover: "🌷", bg: "rgba(232, 93, 149, 0.25)" },
-    { title: "SPEED DIAL #1", artist: "Paul Partohap", filename: "speed dial.mp3", cover: "✨", bg: "rgba(181, 131, 255, 0.25)" },
-    { title: "the space between us", artist: "siopaolo", filename: "the space between us.mp3", cover: "🌙", bg: "rgba(120, 179, 255, 0.25)" },
-    { title: "RECIPE OF US", artist: "Paul Partohap", filename: "recipe of us.mp3", cover: "🕯️", bg: "rgba(255, 209, 102, 0.25)" }
+    { title: "24/7", artist: "Romaria", filename: "romaria.mp3", cover: "♪", bg: "rgba(91, 141, 238, 0.28)" },
+    { title: "Remaja", artist: "HIVI!", filename: "remaja.mp3", cover: "✦", bg: "rgba(58, 92, 168, 0.32)" },
+    { title: "SPEED DIAL #1", artist: "Paul Partohap", filename: "speed dial.mp3", cover: "★", bg: "rgba(126, 179, 255, 0.25)" },
+    { title: "the space between us", artist: "siopaolo", filename: "the space between us.mp3", cover: "✿", bg: "rgba(43, 63, 110, 0.36)" },
+    { title: "RECIPE OF US", artist: "Paul Partohap", filename: "recipe of us.mp3", cover: "♥", bg: "rgba(190, 227, 240, 0.24)" }
 ];
 let currentTrackIndex = 0;
 
