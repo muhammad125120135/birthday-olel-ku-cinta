@@ -17,9 +17,9 @@
 }
 
 .opt-btn {
-    background: rgba(36, 22, 52, 0.65);
-    color: #e6d5df;
-    border: 1px solid rgba(255, 166, 206, 0.28);
+    background: rgba(36, 26, 16, 0.78);
+    color: #e8dcc8;
+    border: 1px solid rgba(232, 201, 143, 0.3);
     padding: 10px 18px;
     border-radius: 999px;
     font-size: 0.88rem;
@@ -28,16 +28,16 @@
 }
 
 .opt-btn:hover {
-    background: rgba(255, 126, 179, 0.2);
+    background: rgba(232, 201, 143, 0.18);
     color: #ffffff;
 }
 
 .opt-btn.active {
-    background: linear-gradient(135deg, #ff7eb3, #d94686);
-    color: #ffffff;
-    border-color: #ffc2de;
+    background: linear-gradient(135deg, #d94686, #8a795c);
+    color: #fff9f0;
+    border-color: #e8c98f;
     font-weight: 700;
-    box-shadow: 0 6px 20px rgba(255, 110, 175, 0.45);
+    box-shadow: 0 6px 20px rgba(232, 201, 143, 0.3);
 }
 
 .option-display {
@@ -63,14 +63,15 @@
 }
 
 .opt-panel h3 {
+    font-family: Georgia, serif;
     font-size: 1.35rem;
-    color: #ffb8d8;
+    color: #e8c98f;
     margin-bottom: 6px;
 }
 
 .opt-desc {
     font-size: 0.84rem;
-    color: #cbb5c2;
+    color: #b8a78c;
     margin-bottom: 14px;
 }
 
@@ -161,23 +162,24 @@
 }
 
 .admire-card {
-    background: rgba(255, 255, 255, 0.05);
-    border-left: 3px solid #ff7eb3;
+    background: rgba(232, 220, 200, 0.05);
+    border-left: 3px solid #e8c98f;
     padding: 13px 16px;
-    border-radius: 10px;
+    border-radius: 8px;
 }
 
 .admire-card strong {
     display: block;
+    font-family: Georgia, serif;
     font-size: 0.94rem;
-    color: #ff9ec9;
+    color: #e8c98f;
     margin-bottom: 4px;
 }
 
 .admire-card p {
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.84rem;
-    color: #ebd9e3;
+    color: #e8dcc8;
     line-height: 1.55;
 }
 
@@ -239,10 +241,10 @@
     width: 100%;
     max-width: 400px;
     padding: 12px 14px;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 158, 203, 0.4);
-    background: rgba(15, 9, 24, 0.72);
-    color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid rgba(232, 201, 143, 0.4);
+    background: rgba(23, 15, 8, 0.82);
+    color: #e8dcc8;
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.86rem;
     resize: none;
@@ -251,12 +253,12 @@
 }
 
 .wish-form textarea::placeholder {
-    color: rgba(255, 214, 232, 0.45);
+    color: rgba(232, 220, 200, 0.45);
 }
 
 .wish-form textarea:focus {
-    border-color: #ff7eb3;
-    box-shadow: 0 0 16px rgba(255, 126, 179, 0.3);
+    border-color: #e8c98f;
+    box-shadow: 0 0 16px rgba(232, 201, 143, 0.3);
 }
 
 .send-feedback {

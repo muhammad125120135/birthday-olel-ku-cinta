@@ -1,8 +1,17 @@
+:root {
+    --vintage-primary: #241a10;
+    --vintage-secondary: #170f08;
+    --vintage-parchment: #e8dcc8;
+    --vintage-brass: #e8c98f;
+    --vintage-bronze: #8a795c;
+    --rose-glow: #ff7eb3;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Georgia', sans-serif;
+    font-family: Georgia, 'Lora', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', serif;
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -15,9 +24,9 @@ body {
 }
 
 body {
-    background-color: #080510;
-    background-image: radial-gradient(circle at 50% 0%, #1d112b 0%, #090612 60%, #05030a 100%);
-    color: #f8f2f6;
+    background-color: var(--vintage-secondary);
+    background-image: radial-gradient(circle at 50% 0%, #2d2014 0%, var(--vintage-primary) 42%, var(--vintage-secondary) 85%, #0e0905 100%);
+    color: var(--vintage-parchment);
     position: relative;
 }
 
@@ -56,12 +65,12 @@ input,
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, #ff7eb3, #ffd166, #ff9ec9);
+    background: linear-gradient(90deg, var(--vintage-brass), var(--rose-glow), var(--vintage-brass));
     transform-origin: 0% 50%;
     transform: scaleX(0);
     z-index: 250;
     pointer-events: none;
-    box-shadow: 0 0 12px rgba(255, 126, 179, 0.75);
+    box-shadow: 0 0 12px rgba(232, 201, 143, 0.7);
 }
 
 /* KANVAS KUNANG-KUNANG MALAM */
@@ -88,7 +97,7 @@ input,
 .orb-1 {
     width: 620px;
     height: 620px;
-    background: radial-gradient(circle, rgba(255, 94, 156, 0.38) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(232, 201, 143, 0.28) 0%, rgba(255, 126, 179, 0.16) 45%, transparent 72%);
     top: -180px;
     left: -180px;
 }
@@ -96,7 +105,7 @@ input,
 .orb-2 {
     width: 680px;
     height: 680px;
-    background: radial-gradient(circle, rgba(138, 63, 252, 0.35) 0%, rgba(217, 83, 143, 0.18) 45%, transparent 72%);
+    background: radial-gradient(circle, rgba(255, 126, 179, 0.24) 0%, rgba(138, 121, 92, 0.22) 45%, transparent 72%);
     bottom: -200px;
     right: -200px;
     animation-delay: 4s;
@@ -106,13 +115,16 @@ input,
     to { transform: translate3d(35px, 25px, 0); }
 }
 
-/* KELAS DASAR KACA */
+/* KELAS DASAR KACA & VINTAGE NEUMORPHISM */
 .glass-card {
-    background: rgba(24, 15, 36, 0.82);
-    backdrop-filter: blur(8px);
+    background: linear-gradient(145deg, rgba(38, 28, 18, 0.9), rgba(23, 15, 8, 0.92));
+    backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 166, 206, 0.24);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(232, 201, 143, 0.28);
+    box-shadow:
+        0 20px 50px rgba(8, 5, 2, 0.72),
+        inset 1px 1px 0 rgba(232, 220, 200, 0.14),
+        inset -2px -2px 8px rgba(10, 6, 3, 0.55);
     position: relative;
     overflow: hidden;
 }
@@ -124,7 +136,7 @@ input,
     border-radius: inherit;
     background: radial-gradient(
         460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(255, 126, 179, 0.14),
+        rgba(232, 201, 143, 0.14),
         transparent 60%
     );
     pointer-events: none;
@@ -164,26 +176,30 @@ input,
     max-width: 600px;
     height: 1px;
     margin: 0 auto;
-    background: linear-gradient(90deg, transparent, rgba(255, 126, 179, 0.65), transparent);
-    box-shadow: 0 0 12px rgba(255, 126, 179, 0.45);
+    background: linear-gradient(90deg, transparent, rgba(232, 201, 143, 0.65), rgba(255, 126, 179, 0.55), rgba(232, 201, 143, 0.65), transparent);
+    box-shadow: 0 0 12px rgba(232, 201, 143, 0.35);
 }
 
 .btn-glass-pink {
-    background: linear-gradient(135deg, rgba(255, 110, 175, 0.38), rgba(217, 70, 134, 0.48));
-    color: #ffffff;
-    border: 1px solid rgba(255, 179, 214, 0.65);
+    background: linear-gradient(135deg, rgba(217, 70, 134, 0.52), rgba(138, 121, 92, 0.45));
+    color: var(--vintage-parchment);
+    border: 1px solid rgba(232, 201, 143, 0.58);
     padding: 11px 26px;
     border-radius: 999px;
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 6px 20px rgba(255, 110, 175, 0.3);
-    transition: background 0.25s ease, box-shadow 0.25s ease;
+    box-shadow:
+        0 6px 20px rgba(10, 6, 3, 0.55),
+        0 0 16px rgba(232, 201, 143, 0.18),
+        inset 0 1px 0 rgba(232, 220, 200, 0.25);
+    transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
 }
 
 .btn-glass-pink:hover {
-    background: linear-gradient(135deg, rgba(255, 110, 175, 0.58), rgba(217, 70, 134, 0.68));
-    box-shadow: 0 0 24px rgba(255, 110, 175, 0.55);
+    background: linear-gradient(135deg, rgba(255, 110, 175, 0.62), rgba(182, 145, 92, 0.58));
+    box-shadow: 0 8px 24px rgba(232, 201, 143, 0.36), 0 0 20px rgba(255, 126, 179, 0.35);
+    transform: translateY(-1px);
 }
 
 .btn-glass-pink:disabled {

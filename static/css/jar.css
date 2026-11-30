@@ -10,16 +10,17 @@
 
 .jar-title,
 .options-title {
+    font-family: Georgia, serif;
     font-size: 1.9rem;
     font-weight: 700;
-    color: #ffffff;
+    color: #e8dcc8;
     margin-bottom: 8px;
 }
 
 .jar-sub,
 .options-sub {
     font-size: 0.9rem;
-    color: #d6c3ce;
+    color: #b8a78c;
     margin-bottom: 30px;
 }
 
@@ -87,8 +88,8 @@
 /* Tulisan Atas: Gaya tetap sama, ukuran & penempatan disesuaikan rapi di atas ASCII */
 .wing-note-tag {
     position: relative;
-    background: rgba(252, 245, 232, 0.94);
-    color: #4f342c;
+    background: rgba(232, 220, 200, 0.94);
+    color: #241a10;
     font-family: 'Caveat', cursive;
     font-size: 1.08rem;
     font-weight: 700;
@@ -126,8 +127,8 @@
     z-index: 4;
     margin: 8px auto 0;
     align-self: center;
-    background: rgba(28, 16, 44, 0.78);
-    border: 1px solid rgba(255, 166, 206, 0.34);
+    background: rgba(36, 26, 16, 0.86);
+    border: 1px solid rgba(232, 201, 143, 0.36);
     font-family: 'Caveat', 'Lora', cursive;
     font-size: 1.08rem;
     font-weight: 700;
@@ -201,14 +202,14 @@
     width: 152px;
     height: 202px;
     margin: 0 auto;
-    background: rgba(36, 22, 52, 0.72);
+    background: rgba(36, 26, 16, 0.76);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 2px solid rgba(255, 166, 206, 0.48);
+    border: 2px solid rgba(232, 201, 143, 0.45);
     border-radius: 34px;
     position: relative;
     overflow: hidden;
-    box-shadow: inset 0 0 26px rgba(255, 126, 179, 0.28), 0 14px 34px rgba(0, 0, 0, 0.55);
+    box-shadow: inset 0 0 26px rgba(232, 201, 143, 0.18), 0 14px 34px rgba(10, 6, 2, 0.65);
 }
 
 .jar-glass::after {
