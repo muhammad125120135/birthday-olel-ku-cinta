@@ -76,6 +76,7 @@
     opacity: 0;
     transform: translateY(32px);
     pointer-events: none;
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mini-player.show-player {

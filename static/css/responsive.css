@@ -1,8 +1,7 @@
 @media (max-width: 820px) {
     .scrapbook-wrapper { max-width: 680px; }
-    .scrapbook-stage { height: 420px; }
     .scrapbook-left-inner { padding: 18px 20px 18px 16px; }
-    .scrapbook-greeting { font-size: 0.8rem; }
+    .scrapbook-greeting { font-size: clamp(1.05rem, 2.5vw, 1.3rem); }
     .scrapbook-paragraph { font-size: 0.76rem; line-height: 1.54; }
 
     .jar-stage { gap: 10px; }
@@ -35,7 +34,7 @@
 
     /* Scrapbook 2 Halaman Responsif di HP */
     .scrapbook-wrapper { width: 100%; max-width: 100%; }
-    .scrapbook-stage { height: 375px; padding: 5px; border-radius: 12px; }
+    .scrapbook-stage { height: auto; padding: 5px; border-radius: 12px; }
     .scrapbook-stack-edges { inset: 7px 3px; border-radius: 8px; }
     .scrapbook-spine-crease { width: 20px; }
     .page-lace-border { width: 6px; background-size: 6px 10px; }
@@ -43,12 +42,12 @@
     .scrapbook-left-header { font-size: 0.56rem; padding-bottom: 5px; margin-bottom: 6px; }
     .scrapbook-chapter-pill { font-size: 0.54rem; padding: 1px 6px; }
     .scrapbook-text-body { gap: 6px; }
-    .scrapbook-greeting { font-size: 0.66rem; line-height: 1.38; }
-    .scrapbook-paragraph { font-size: 0.63rem; line-height: 1.44; }
+    .scrapbook-greeting { font-size: 1.08rem; line-height: 1.25; }
+    .scrapbook-paragraph { font-size: 0.74rem; line-height: 1.48; }
     .scrapbook-closing-text { font-size: 0.92rem; line-height: 1.28; }
     .scrapbook-signature { font-size: 0.8rem; }
     .scrapbook-left-footer { font-size: 0.54rem; padding-top: 4px; }
-    .scrapbook-right-inner { padding: 12px 10px 12px 13px; }
+    .scrapbook-right-inner { padding: 12px 10px 12px 13px; height: clamp(290px, 82vw, 350px); }
     .page-corner-curl { width: 24px; height: 24px; }
     .scrapbook-controls { gap: 8px; margin-top: 12px; }
     .btn-scrapbook-nav { padding: 7px 12px; font-size: 0.7rem; }
