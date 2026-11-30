@@ -27,7 +27,7 @@ if (!prefersReducedMotion) {
         return () => motionPlay(el, { y: 0, scale: 1 }, SPRING_SNAPPY);
     });
 
-    press(".btn-glass-pink, .opt-btn, .btn-paper-nav, .btn-circle-play, .btn-speed", (el) => {
+    press(".btn-glass-pink, .opt-btn, .btn-scrapbook-nav, .btn-circle-play, .btn-speed", (el) => {
         motionPlay(el, { scale: 0.94 }, { type: "spring", stiffness: 480, damping: 26 });
         return () => motionPlay(el, { scale: 1 }, SPRING_SNAPPY);
     });

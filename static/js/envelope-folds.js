@@ -302,10 +302,18 @@ function openGift(event) {
         }
     }, 520);
 
+// 4. Layar amplop terangkat & konten utama + mini player muncul (1050 ms)
     setTimeout(() => {
         if (overlay) {
             overlay.classList.add("opened");
             motionPlay(overlay, { y: ["0%", "-100%"], opacity: [1, 0] }, { duration: 0.85, ease: EASE_SILKY });
+        }
+
+        const miniPlayer = document.getElementById("mini-player");
+        if (miniPlayer) {
+            miniPlayer.classList.add("show-player");
+            miniPlayer.style.opacity = "1";
+            miniPlayer.style.pointerEvents = "auto";
         }
 
         if (mainContent) {
