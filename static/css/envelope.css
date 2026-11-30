@@ -1,7 +1,7 @@
 .envelope-overlay {
     position: fixed;
     inset: 0;
-    background: radial-gradient(circle at center, rgba(36, 26, 16, 0.96) 0%, rgba(23, 15, 8, 0.99) 100%);
+    background: radial-gradient(circle at center, rgba(26, 39, 68, 0.97) 0%, rgba(13, 21, 38, 0.99) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -25,16 +25,16 @@
 
 .sub-label {
     font-size: 1.55rem;
-    color: #e8dcc8;
+    color: var(--white-paper, #f4f7fe);
     margin-bottom: 34px;
     line-height: 1.25;
-    text-shadow: 0 0 18px rgba(232, 201, 143, 0.4);
+    text-shadow: 0 0 18px rgba(91, 141, 238, 0.5);
 }
 
 .sub-label span {
     font-style: italic;
     font-size: 1.25rem;
-    color: #e8c98f;
+    color: #7eb3ff;
 }
 
 .wax-envelope {
@@ -48,10 +48,10 @@
 .env-back {
     position: absolute;
     inset: 0;
-    background: rgba(36, 26, 16, 0.92);
-    border: 1px solid rgba(232, 201, 143, 0.35);
+    background: rgba(26, 39, 68, 0.94);
+    border: 1px solid rgba(91, 141, 238, 0.3);
     border-radius: 12px;
-    box-shadow: 0 22px 45px rgba(10, 6, 2, 0.7), 0 0 25px rgba(232, 201, 143, 0.16);
+    box-shadow: 0 22px 45px rgba(8, 12, 28, 0.72), 0 0 22px rgba(91, 141, 238, 0.14);
     z-index: 1;
 }
 
@@ -61,11 +61,11 @@
     right: 16px;
     bottom: 12px;
     height: 152px;
-    background: linear-gradient(145deg, #f3eadb, #e8dcc8);
-    border: 1px solid rgba(138, 121, 92, 0.7);
+    background: linear-gradient(145deg, #dce7f8, #c9d8f5);
+    border: 1px solid rgba(91, 141, 238, 0.45);
     border-radius: 10px;
     padding: 14px 16px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     z-index: 2;
     transform: translateY(-14px);
     will-change: transform;
@@ -80,7 +80,7 @@
     display: inline-block;
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.68rem;
-    color: #9e6b43;
+    color: #3a5ca8;
     letter-spacing: 1.5px;
     margin-bottom: 3px;
 }
@@ -89,13 +89,13 @@
     font-family: 'Caveat', cursive;
     font-size: 1.35rem;
     font-weight: bold;
-    color: #3d251e;
+    color: #0f1c38;
     margin-bottom: 8px;
 }
 
 .peek-lines {
     height: 46px;
-    background-image: repeating-linear-gradient(transparent, transparent 11px, rgba(143, 165, 194, 0.35) 12px);
+    background-image: repeating-linear-gradient(transparent, transparent 11px, rgba(91, 141, 238, 0.28) 12px);
 }
 
 .env-front-left,
@@ -106,24 +106,24 @@
 }
 
 .env-front-left {
-    background: linear-gradient(135deg, rgba(66, 44, 28, 0.95), rgba(36, 26, 16, 0.98));
+    background: linear-gradient(135deg, rgba(26, 50, 100, 0.95), rgba(26, 39, 68, 0.98));
     clip-path: polygon(0 0, 52% 52%, 0 100%);
     border-radius: 12px 0 0 12px;
     z-index: 3;
 }
 
 .env-front-right {
-    background: linear-gradient(225deg, rgba(62, 41, 26, 0.95), rgba(32, 22, 13, 0.98));
+    background: linear-gradient(225deg, rgba(22, 44, 92, 0.95), rgba(18, 28, 60, 0.98));
     clip-path: polygon(100% 0, 48% 52%, 100% 100%);
     border-radius: 0 12px 12px 0;
     z-index: 3;
 }
 
 .env-front-bottom {
-    background: linear-gradient(180deg, #3a2718 0%, #170f08 100%);
+    background: linear-gradient(180deg, #1e3064 0%, #111b35 100%);
     clip-path: polygon(0 100%, 50% 46%, 100% 100%);
     border-radius: 0 0 12px 12px;
-    border-bottom: 1px solid rgba(232, 201, 143, 0.35);
+    border-bottom: 1px solid rgba(91, 141, 238, 0.3);
     z-index: 4;
 }
 
@@ -133,7 +133,7 @@
     left: 0;
     width: 100%;
     height: 108px;
-    background: linear-gradient(180deg, #5c3b28 0%, #241a10 100%);
+    background: linear-gradient(180deg, #2b4890 0%, #1a2744 100%);
     clip-path: polygon(0 0, 100% 0, 50% 95%);
     border-radius: 12px 12px 0 0;
     transform-origin: top center;
@@ -156,8 +156,8 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #ff9ec9 0%, #e04885 70%, #992254 100%);
-    box-shadow: 0 0 22px rgba(255, 110, 175, 0.75), inset 0 2px 5px rgba(255, 255, 255, 0.55);
+    background: radial-gradient(circle at 35% 35%, #7eb3ff 0%, #3a5ca8 70%, #1a2f6e 100%);
+    box-shadow: 0 0 20px rgba(91, 141, 238, 0.65), inset 0 2px 5px rgba(255, 255, 255, 0.45);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -188,7 +188,7 @@
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.82rem;
     letter-spacing: 0.8px;
-    color: #e8c98f;
+    color: #7eb3ff;
     animation: pulseFade 2.2s ease-in-out infinite;
     transition: opacity 0.25s ease;
 }

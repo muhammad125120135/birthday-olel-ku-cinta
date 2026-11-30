@@ -29,8 +29,7 @@
 }
 
 @media (max-width: 480px) {
-    .main-title { font-size: 2rem; }
-    .header-cutout-img { width: 176px; height: 176px; }
+    .main-title { font-size: 1.75rem; }
 
     /* Scrapbook 2 Halaman Responsif di HP */
     .scrapbook-wrapper { width: 100%; max-width: 100%; }

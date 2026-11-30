@@ -3,7 +3,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(5, 3, 12, 0.78);
+    background: rgba(8, 12, 28, 0.78);
     align-items: center;
     justify-content: center;
     padding: 20px;
@@ -30,12 +30,12 @@
     background: none;
     border: none;
     font-size: 1.05rem;
-    color: #ffb8d8;
+    color: #a8c8ff;
     cursor: pointer;
 }
 
 .modal-icon {
-    color: #ff7eb3;
+    color: #7eb3ff;
     font-size: 1.3rem;
     margin-bottom: 6px;
 }
@@ -50,7 +50,7 @@
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.9rem;
     line-height: 1.65;
-    color: #f0e1ea;
+    color: #e8edf8;
     margin-bottom: 22px;
 }
 
@@ -60,17 +60,17 @@
     bottom: 18px;
     right: 18px;
     max-width: calc(100vw - 36px);
-    background: linear-gradient(145deg, rgba(36, 26, 16, 0.92), rgba(23, 15, 8, 0.94));
+    background: linear-gradient(145deg, rgba(26, 39, 68, 0.94), rgba(13, 21, 38, 0.96));
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    color: #e8dcc8;
-    border-radius: 16px;
+    color: #e8edf8;
+    border-radius: 12px;
     padding: 6px 12px 8px 10px;
     display: flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 10px 26px rgba(8, 5, 2, 0.65), 0 0 14px rgba(232, 201, 143, 0.16);
-    border: 1px solid rgba(232, 201, 143, 0.32);
+    box-shadow: 0 10px 26px rgba(8, 12, 28, 0.65), 0 0 14px rgba(91, 141, 238, 0.16);
+    border: 1px solid rgba(91, 141, 238, 0.34);
     z-index: 180;
     overflow: hidden;
     opacity: 0;
@@ -113,8 +113,8 @@
 .player-cover {
     width: 32px;
     height: 32px;
-    border-radius: 9px;
-    border: 1px solid rgba(255, 182, 214, 0.3);
+    border-radius: 8px;
+    border: 1px solid rgba(91, 141, 238, 0.36);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -142,7 +142,7 @@
 
 .player-artist {
     font-size: 0.68rem;
-    color: #d6b6c7;
+    color: #a8c0e8;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -168,7 +168,7 @@
     appearance: none;
     width: 44px;
     height: 4px;
-    background: rgba(255, 182, 214, 0.28);
+    background: rgba(91, 141, 238, 0.28);
     border-radius: 999px;
     cursor: pointer;
 }
@@ -178,9 +178,9 @@
     width: 11px;
     height: 11px;
     border-radius: 50%;
-    background: #ff7eb3;
+    background: #7eb3ff;
     border: 1.5px solid #ffffff;
-    box-shadow: 0 0 8px rgba(255, 126, 179, 0.7);
+    box-shadow: 0 0 8px rgba(91, 141, 238, 0.7);
     cursor: pointer;
 }
 
@@ -188,16 +188,16 @@
     width: 11px;
     height: 11px;
     border-radius: 50%;
-    background: #ff7eb3;
+    background: #7eb3ff;
     border: 1.5px solid #ffffff;
-    box-shadow: 0 0 8px rgba(255, 126, 179, 0.7);
+    box-shadow: 0 0 8px rgba(91, 141, 238, 0.7);
     cursor: pointer;
 }
 
 .btn-speed {
-    background: rgba(232, 201, 143, 0.14);
-    color: #e8c98f;
-    border: 1px solid rgba(232, 201, 143, 0.35);
+    background: rgba(91, 141, 238, 0.16);
+    color: #7eb3ff;
+    border: 1px solid rgba(91, 141, 238, 0.35);
     border-radius: 4px;
     padding: 3px 6px;
     font-family: 'Courier New', Courier, monospace;
@@ -218,10 +218,10 @@
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #e8c98f, #ff85b3);
-    color: #170f08;
+    background: linear-gradient(135deg, #5b8dee, #7eb3ff);
+    color: #0d1526;
     border: none;
-    box-shadow: 0 3px 10px rgba(255, 126, 179, 0.4);
+    box-shadow: 0 3px 10px rgba(91, 141, 238, 0.42);
     padding: 0;
     display: flex;
     align-items: center;
@@ -231,7 +231,7 @@
 }
 
 .btn-circle-play:hover {
-    box-shadow: 0 0 14px rgba(255, 126, 179, 0.65);
+    box-shadow: 0 0 14px rgba(126, 179, 255, 0.65);
 }
 
 .btn-next-track {
@@ -239,7 +239,7 @@
     height: 26px;
     background: none;
     border: none;
-    color: #e8cddb;
+    color: #c9d8f5;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -265,7 +265,7 @@
 .player-progress-bar {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #e8c98f, #ff7eb3);
+    background: linear-gradient(90deg, #5b8dee, #7eb3ff);
     transition: width 0.2s linear;
 }
 
