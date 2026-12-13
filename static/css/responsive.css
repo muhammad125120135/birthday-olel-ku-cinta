@@ -130,3 +130,31 @@
         transform: none;
     }
 }
+
+/* ============================================================================
+   Layar sentuh (HP/tablet): sebagian browser tidak mau menggambar ulang canvas
+   bila canvas berada di dalam lapisan 3D + filter drop-shadow — akibatnya buket
+   tampak beku dan tidak bertebaran saat ditap. Di perangkat sentuh efek 3D
+   (tilt mengikuti kursor) memang tidak dipakai, jadi lapisannya disederhanakan.
+   ========================================================================== */
+@media (hover: none), (pointer: coarse) {
+    .bouquet-box {
+        perspective: none;
+        touch-action: manipulation;
+    }
+
+    .bouquet-3d-wrap {
+        transform-style: flat;
+        transition: none;
+        will-change: auto;
+    }
+
+    #ascii-bouquet-canvas,
+    #ascii-cake-canvas {
+        filter: none;
+    }
+
+    .cake-box {
+        touch-action: manipulation;
+    }
+}

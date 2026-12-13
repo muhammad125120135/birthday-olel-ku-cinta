@@ -5,9 +5,19 @@ import { generateFlower3DPoints } from "./fireflies.js";
 const FORMSPREE_URL = "https://formspree.io/f/xjywljqn";
 const RIBBON_Y = 78;
 
-let isOptionsVisible = false;
 let resumeBouquetLoop = null;
 let resumeCakeLoop = null;
+
+// Panel dianggap aktif jika posisinya benar-benar dekat layar. Dicek langsung
+// lewat getBoundingClientRect supaya animasi kanvas tidak bergantung penuh pada
+// callback IntersectionObserver (di sebagian browser HP callback-nya terlewat,
+// sehingga buket tampak beku dan tidak bisa mekar).
+function isPanelOnScreen(panel) {
+    if (!panel) return false;
+    const rect = panel.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    return rect.bottom > -160 && rect.top < vh + 160;
+}
 
 let triggerBouquetWilt = null;
 let triggerBouquetReset = null;
@@ -222,7 +232,7 @@ function initAsciiBouquet() {
     let rafId = null;
 
     function scheduleBouquetFrame() {
-        if (rafId === null && isOptionsVisible && !document.hidden && panel && panel.classList.contains("show")) {
+        if (rafId === null && !document.hidden && panel && panel.classList.contains("show") && isPanelOnScreen(panel)) {
             lastTime = performance.now();
             rafId = requestAnimationFrame(renderBouquetFrame);
         }
@@ -267,7 +277,7 @@ function initAsciiBouquet() {
 
     function renderBouquetFrame(now) {
         rafId = null;
-        if (document.hidden || !isOptionsVisible || !panel || !panel.classList.contains("show")) {
+        if (document.hidden || !panel || !panel.classList.contains("show") || !isPanelOnScreen(panel)) {
             return;
         }
 
@@ -633,7 +643,7 @@ function initAsciiCake() {
     let rafId = null;
 
     function scheduleCakeFrame() {
-        if (rafId === null && isOptionsVisible && !document.hidden && panel && panel.classList.contains("show")) {
+        if (rafId === null && !document.hidden && panel && panel.classList.contains("show") && isPanelOnScreen(panel)) {
             lastTime = performance.now();
             rafId = requestAnimationFrame(renderCakeFrame);
         }
@@ -708,7 +718,7 @@ function initAsciiCake() {
 
     function renderCakeFrame(now) {
         rafId = null;
-        if (document.hidden || !isOptionsVisible || !panel || !panel.classList.contains("show")) {
+        if (document.hidden || !panel || !panel.classList.contains("show") || !isPanelOnScreen(panel)) {
             return;
         }
 
@@ -905,33 +915,28 @@ export function initSurprises() {
     initAsciiBouquet();
     initAsciiCake();
 
-    const optionsSection = document.getElementById("options-section");
-    if ("IntersectionObserver" in window && optionsSection) {
-        const sectionObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    isOptionsVisible = entry.isIntersecting;
-                    if (isOptionsVisible) {
-                        if (typeof resumeBouquetLoop === "function") resumeBouquetLoop();
-                        if (typeof resumeCakeLoop === "function") resumeCakeLoop();
-                    }
-                });
-            },
-            { rootMargin: "180px 0px" }
-        );
-        sectionObserver.observe(optionsSection);
-    } else {
-        isOptionsVisible = true;
+    const resumeSurpriseLoops = () => {
         if (typeof resumeBouquetLoop === "function") resumeBouquetLoop();
         if (typeof resumeCakeLoop === "function") resumeCakeLoop();
+    };
+
+    // Jaring pengaman: animasi kanvas dimulai/dilanjutkan setiap kali halaman
+    // digulir, diubah ukurannya, atau kembali terlihat — tidak hanya bergantung
+    // pada callback IntersectionObserver.
+    window.addEventListener("scroll", resumeSurpriseLoops, { passive: true });
+    window.addEventListener("resize", resumeSurpriseLoops);
+
+    const optionsSection = document.getElementById("options-section");
+    if ("IntersectionObserver" in window && optionsSection) {
+        const sectionObserver = new IntersectionObserver(resumeSurpriseLoops, { rootMargin: "180px 0px" });
+        sectionObserver.observe(optionsSection);
     }
 
     document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && isOptionsVisible) {
-            if (typeof resumeBouquetLoop === "function") resumeBouquetLoop();
-            if (typeof resumeCakeLoop === "function") resumeCakeLoop();
-        }
+        if (!document.hidden) resumeSurpriseLoops();
     });
+
+    resumeSurpriseLoops();
 }
 
 export const surpriseHandlers = {
