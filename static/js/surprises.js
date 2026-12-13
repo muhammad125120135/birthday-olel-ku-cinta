@@ -2,7 +2,7 @@
 import { motionPlay, stagger, EASE_SILKY, SPRING_SNAPPY, SPRING_BOUNCY } from "./motion-utils.js";
 import { generateFlower3DPoints } from "./fireflies.js";
 
-const FORMSPREE_URL = "https://formspree.io/f/GANTI_DENGAN_KODE_ANDA";
+const FORMSPREE_URL = "https://formspree.io/f/xjywljqn";
 const RIBBON_Y = 78;
 
 let isOptionsVisible = false;

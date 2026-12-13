@@ -390,6 +390,13 @@
     width: 100%;
     height: 100%;
     padding: 16px 14px 16px 18px;
+    /* Halaman kolase dibedakan dari surat: kertas hangat seperti album foto. */
+    background:
+        radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.86) 0 2px, transparent 2.8px),
+        radial-gradient(circle at 83% 18%, rgba(235, 163, 183, 0.18) 0 1px, transparent 2px),
+        linear-gradient(135deg, #fffaf1 0%, #fff2eb 50%, #f9e9ef 100%);
+    background-size: 18px 18px, 24px 24px, auto;
+    box-shadow: inset 0 0 0 1px rgba(191, 129, 146, 0.18);
 }
 
 .scrapbook-right-slot {
@@ -533,6 +540,101 @@
     width: 100%;
     height: 100%;
     pointer-events: none;
+    z-index: 2;
+}
+
+/* Ornamen berada di pinggir halaman agar foto tetap menjadi fokus utama. */
+.sb-memory-header {
+    position: absolute;
+    top: 1.5%;
+    left: 3%;
+    right: 3%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(126, 75, 103, 0.72);
+    font-family: "Courier Prime", monospace;
+    font-size: clamp(0.46rem, 0.85vw, 0.62rem);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.sb-washi-tape {
+    position: absolute;
+    width: 24%;
+    height: 4.2%;
+    background: repeating-linear-gradient(135deg, rgba(246, 187, 204, 0.72) 0 7px, rgba(255, 225, 234, 0.8) 7px 14px);
+    border: 1px solid rgba(194, 118, 144, 0.16);
+    box-shadow: 0 2px 4px rgba(84, 54, 72, 0.12);
+    opacity: 0.85;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.sb-washi-top { top: 8%; left: 4%; transform: rotate(-8deg); }
+.sb-washi-bottom { bottom: 5%; right: 3%; transform: rotate(7deg); background: repeating-linear-gradient(135deg, rgba(187, 215, 236, 0.72) 0 7px, rgba(226, 241, 250, 0.8) 7px 14px); }
+
+.sb-sparkle {
+    position: absolute;
+    color: #bb6e8f;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.9);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.sb-sparkle-one { top: 14%; right: 4%; font-size: 0.9rem; }
+.sb-sparkle-two { bottom: 8%; left: 4%; font-size: 0.95rem; color: #d69a4d; }
+.sb-sparkle-three { top: 46%; left: 2%; font-size: 0.68rem; }
+
+.sb-memory-note {
+    position: absolute;
+    right: 3%;
+    bottom: 3%;
+    width: min(31%, 112px);
+    padding: 5px 6px 6px;
+    transform: rotate(2deg);
+    background: linear-gradient(135deg, rgba(255, 252, 222, 0.96), rgba(255, 244, 197, 0.92));
+    border: 1px solid rgba(182, 146, 79, 0.22);
+    box-shadow: 2px 3px 7px rgba(84, 54, 72, 0.16);
+    color: #63536e;
+    text-align: center;
+    /* Tetap di belakang foto, sehingga tidak pernah menutup memori utama. */
+    z-index: 1;
+    pointer-events: none;
+}
+
+.sb-memory-note::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 35%;
+    width: 30%;
+    height: 7px;
+    background: rgba(221, 180, 117, 0.42);
+    transform: rotate(-5deg);
+}
+
+.sb-note-pin { display: none; }
+.sb-note-label { display: block; color: #8e7890; font-family: "Courier Prime", monospace; font-size: clamp(0.36rem, 0.58vw, 0.46rem); letter-spacing: 0.05em; text-transform: uppercase; }
+.sb-memory-note strong { display: block; margin: 1px 0; font-family: "Caveat", cursive; font-size: clamp(0.6rem, 1.05vw, 0.78rem); line-height: 0.95; font-weight: 700; }
+.sb-memory-note em { display: block; font-family: "Caveat", cursive; font-size: clamp(0.5rem, 0.74vw, 0.58rem); line-height: 1; }
+
+/* Posisi catatan disesuaikan dengan komposisi gambar masing-masing halaman. */
+.scrapbook-right-slot[data-spread="1"] .sb-memory-note { top: 40%; bottom: auto; right: 2%; transform: rotate(3deg); }
+.scrapbook-right-slot[data-spread="2"] .sb-memory-note { top: 58%; bottom: auto; left: 3%; right: auto; transform: rotate(-3deg); }
+.scrapbook-right-slot[data-spread="3"] .sb-memory-note { bottom: 3%; left: 4%; right: auto; transform: rotate(-2deg); }
+.scrapbook-right-slot[data-spread="4"] .sb-memory-note { top: 42%; bottom: auto; left: 50%; right: auto; transform: translateX(-50%) rotate(-2deg); }
+.scrapbook-right-slot[data-spread="5"] .sb-memory-note { bottom: 2%; right: 3%; }
+.scrapbook-right-slot[data-spread="6"] .sb-memory-note { top: 8%; bottom: auto; right: 3%; transform: rotate(3deg); }
+.scrapbook-right-slot[data-spread="7"] .sb-memory-note { bottom: 3%; left: 3%; right: auto; transform: rotate(-3deg); }
+.scrapbook-right-slot[data-spread="8"] .sb-memory-note { top: 2%; bottom: auto; right: 2%; transform: rotate(3deg); z-index: 5; }
+.scrapbook-right-slot[data-spread="9"] .sb-memory-note { top: 8%; bottom: auto; left: 35%; right: auto; transform: rotate(-2deg); }
+
+@media (max-width: 780px) {
+    .sb-memory-header { font-size: 0.52rem; }
+    .sb-memory-note { width: min(30%, 112px); padding: 5px; }
 }
 
 .sb-item {
@@ -629,19 +731,19 @@
 
 /* Halaman 3: Kamera Silver Panik + Toolbar MS Paint */
 .sb-p3-cam {
-    top: 16%;
-    left: 0%;
-    width: 74%;
-    max-height: 68%;
-    transform: rotate(-3deg);
+    top: 50%;
+    left: -2%;
+    width: 84%;
+    max-height: none;
+    transform: translateY(-50%) rotate(-5deg);
     z-index: 3;
 }
 .sb-p3-tool {
-    top: 8%;
-    right: 1%;
-    width: 27%;
-    max-height: 84%;
-    transform: rotate(2.5deg);
+    top: 48%;
+    right: 0%;
+    width: 23%;
+    max-height: none;
+    transform: translateY(-50%) rotate(2deg);
     z-index: 2;
 }
 
@@ -746,26 +848,26 @@
 
 /* Halaman 8: Polaroid Pelukan Cermin + Stiker Kucing Buah + Bunga Matahari */
 .sb-p8-polaroid {
-    top: 6%;
+    top: 48%;
     left: 50%;
-    width: 88%;
-    max-height: 76%;
-    transform: translateX(-50%) rotate(-2deg);
+    width: 104%;
+    max-height: none;
+    transform: translate(-50%, -50%) rotate(-2deg);
     z-index: 2;
 }
 .sb-p8-cats {
-    bottom: 2%;
-    right: 4%;
-    width: 38%;
-    max-height: 30%;
+    bottom: -1%;
+    right: 0%;
+    width: 43%;
+    max-height: none;
     transform: rotate(4deg);
     z-index: 3;
 }
 .sb-p8-flower {
-    bottom: 3%;
-    left: 5%;
-    width: 25%;
-    max-height: 25%;
+    bottom: 0%;
+    left: -2%;
+    width: 28%;
+    max-height: none;
     transform: rotate(-8deg);
     z-index: 4;
 }

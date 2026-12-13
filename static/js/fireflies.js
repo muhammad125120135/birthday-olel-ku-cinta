@@ -312,13 +312,19 @@ export function initFireflies() {
         const margin = window.innerWidth < 520 ? 68 : 95;
         const minSeparation = window.innerWidth < 520 ? 155 : 240;
 
-        let bestCx = margin + Math.random() * Math.max(100, canvas.width - margin * 2);
+        // Bunga hanya di sisi kiri/kanan agar tidak menutupi judul & teks tengah
+        const gutter = canvas.width / 2 - canvas.width * 0.28 - margin;
+        const randomGutterX = () => Math.random() < 0.5
+            ? margin + Math.random() * gutter
+            : canvas.width - margin - Math.random() * gutter;
+
+        let bestCx = randomGutterX();
         let bestBaseY = margin + Math.random() * Math.max(100, canvas.height - margin * 2);
         const parallaxFactor = 0.24 + Math.random() * 0.36;
         let maxNearestDist = -1;
 
         for (let attempt = 0; attempt < 25; attempt++) {
-            const candCx = margin + Math.random() * Math.max(100, canvas.width - margin * 2);
+            const candCx = randomGutterX();
             const candBaseY = margin + Math.random() * Math.max(100, canvas.height - margin * 2);
             const candScreenY = wrapCoord(candBaseY - smoothScrollY * parallaxFactor, canvas.height, 85);
 
@@ -352,7 +358,7 @@ export function initFireflies() {
         };
     }
 
-    const totalBgFlowers = window.innerWidth < 520 ? 2 : 3;
+    const totalBgFlowers = window.innerWidth < 780 ? 0 : 3;
     const bgFlowers = [];
     for (let idx = 0; idx < totalBgFlowers; idx++) {
         bgFlowers.push(spawnFloatingFlower(bgFlowers, (idx / totalBgFlowers) * 4.4));
@@ -419,11 +425,12 @@ const overlayEl = document.getElementById("envelope-overlay");
                 const expandMotion = expandT * (0.45 + 0.55 * expandT);
 
                 const fadeOutT = t > 0.42 ? (t - 0.42) / 0.58 : 0;
+                const FLOWER_ALPHA = 0.45; // dekorasi latar, jangan sampai menutupi konten
                 const globalAlpha = t < 0.12
-                    ? (t / 0.12) * 0.82
+                    ? (t / 0.12) * FLOWER_ALPHA
                     : fadeOutT > 0
-                        ? Math.max(0, 0.82 * (1 - Math.pow(fadeOutT, 1.2)))
-                        : 0.82;
+                        ? Math.max(0, FLOWER_ALPHA * (1 - Math.pow(fadeOutT, 1.2)))
+                        : FLOWER_ALPHA;
 
                 const rendered = [];
 

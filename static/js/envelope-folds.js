@@ -168,6 +168,18 @@ const SCRAPBOOK_RIGHT_COLLAGES = [
     `
 ];
 
+const SCRAPBOOK_MEMORY_DETAILS = [
+    { label: "first page", title: "a little piece of us", note: "keep this moment close", mood: "♥" },
+    { label: "new horizons", title: "you are doing so well", note: "one brave step at a time", mood: "✦" },
+    { label: "soft reminder", title: "breathe, my love", note: "you never have to rush", mood: "☁" },
+    { label: "side by side", title: "always on your team", note: "you are never alone", mood: "♡" },
+    { label: "little laughs", title: "save the silly moments", note: "they are my favorite too", mood: "☺" },
+    { label: "proud of you", title: "look how far you have come", note: "more magic is on its way", mood: "★" },
+    { label: "birthday wish", title: "may your wishes bloom", note: "nineteen looks lovely on you", mood: "✿" },
+    { label: "safe harbor", title: "home is with you", note: "a warm hug, whenever you need it", mood: "☾" },
+    { label: "forever keepsake", title: "to many more memories", note: "happy nineteenth, sweetheart", mood: "∞" }
+];
+
 const PAGE_IMAGE_MAP = [
     ["static/scrapbook/1.png", "static/scrapbook/2.png", "static/scrapbook/18.png", "static/scrapbook/21.png", "static/scrapbook/flower-1.png"],
     ["static/scrapbook/5.png", "static/scrapbook/17.png", "static/scrapbook/flower-3.png"],
@@ -247,11 +259,27 @@ function buildLeftPageHTML(index) {
 
 function buildRightPageHTML(index) {
     const collageContent = SCRAPBOOK_RIGHT_COLLAGES[index] || "";
+    const detail = SCRAPBOOK_MEMORY_DETAILS[index] || SCRAPBOOK_MEMORY_DETAILS[0];
     return `
         <div class="page-lace-border"></div>
         <div class="scrapbook-right-inner">
             <div class="scrapbook-right-slot" data-spread="${index + 1}">
+                <div class="sb-memory-header">
+                    <span>memory ${String(index + 1).padStart(2, "0")}</span>
+                    <span>${detail.mood}</span>
+                </div>
+                <div class="sb-washi-tape sb-washi-top"></div>
+                <div class="sb-washi-tape sb-washi-bottom"></div>
+                <span class="sb-sparkle sb-sparkle-one">✦</span>
+                <span class="sb-sparkle sb-sparkle-two">♡</span>
+                <span class="sb-sparkle sb-sparkle-three">✧</span>
                 ${collageContent}
+                <div class="sb-memory-note">
+                    <span class="sb-note-pin">✦</span>
+                    <span class="sb-note-label">${detail.label}</span>
+                    <strong>${detail.title}</strong>
+                    <em>${detail.note}</em>
+                </div>
             </div>
         </div>
         <div class="page-corner-curl"></div>
