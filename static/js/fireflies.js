@@ -86,7 +86,7 @@ export function generateFlower3DPoints(species, radius = 58) {
                     y: y + (b - 1) * 2.4,
                     z: Math.sin(subA) * subR,
                     lum: 0.45 + (1 - t) * 0.5,
-                    color: `rgb(${Math.round(168 + (1 - t) * 58)}, ${Math.round(108 + (1 - t) * 72)}, 255)`,
+                    color: `rgb(${Math.round(214 + (1 - t) * 41)}, ${Math.round(166 + (1 - t) * 60)}, ${Math.round(150 + (1 - t) * 70)})`,
                     distNorm: t
                 });
             }
@@ -198,7 +198,7 @@ export function generateFlower3DPoints(species, radius = 58) {
                     const lum = 0.4 + u * 0.5;
                     const color = cfg.isLip
                         ? `rgb(255, ${Math.round(70 + (1 - u) * 90)}, ${Math.round(165 + u * 70)})`
-                        : `rgb(${Math.round(230 + (1 - u) * 25)}, ${Math.round(165 + (1 - u) * 75)}, 255)`;
+                        : `rgb(${Math.round(238 + (1 - u) * 17)}, ${Math.round(198 + (1 - u) * 42)}, ${Math.round(160 + (1 - u) * 45)})`;
 
                     points.push({ x, y, z, lum, color, distNorm: u });
                 }
@@ -301,8 +301,8 @@ export function initFireflies() {
             growing: Math.random() > 0.5,
             size: Math.round((Math.random() * 5 + 8) * (0.75 + depth * 0.35)),
             char: FIREFLY_CHARS[Math.floor(Math.random() * FIREFLY_CHARS.length)],
-            color: Math.random() > 0.45 ? "rgb(126, 179, 255)" : "rgb(190, 227, 240)",
-            glow: Math.random() > 0.45 ? "rgba(91, 141, 238, 0.72)" : "rgba(190, 227, 240, 0.72)"
+            color: Math.random() > 0.45 ? "rgb(239, 226, 198)" : "rgb(255, 245, 225)",
+            glow: Math.random() > 0.45 ? "rgba(176, 48, 60, 0.72)" : "rgba(239, 226, 198, 0.72)"
         };
     });
 

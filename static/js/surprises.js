@@ -58,8 +58,8 @@ function build3DSakuraLavenderBouquet() {
                 part: "wrap",
                 char: isEdge ? "~" : ASCII_CHARS[Math.floor(3 + Math.cos(a * 2) * 2)],
                 color: Math.sin(a) < 0
-                    ? "rgb(232, 206, 238)"
-                    : "rgb(252, 234, 244)",
+                    ? "rgb(240, 224, 199)"
+                    : "rgb(253, 243, 226)",
                 orderNorm: 0.1 + u * 0.22,
                 vx: Math.cos(a) * 0.9,
                 vy: 0.8 + Math.random() * 0.9,
@@ -142,7 +142,7 @@ function build3DSakuraLavenderBouquet() {
                 flowerIndex: bIdx,
                 part: "stem",
                 char: "|",
-                color: "rgb(112, 206, 148)",
+                color: "rgb(150, 176, 128)",
                 orderNorm: 0.18 + st * 0.16,
                 vx: (Math.random() - 0.5) * 0.7,
                 vy: 1.0 + Math.random() * 0.8,
@@ -185,7 +185,7 @@ function build3DSakuraLavenderBouquet() {
             petalPhase: p * 0.9,
             part: "ambient_petal",
             char: p % 2 === 0 ? "✿" : "·",
-            color: p % 3 === 0 ? "rgb(205, 165, 255)" : "rgb(255, 195, 224)",
+            color: p % 3 === 0 ? "rgb(226, 186, 160)" : "rgb(255, 195, 224)",
             orderNorm: 0.55 + (p / 10) * 0.4,
             vx: Math.cos(angle) * 1.5,
             vy: 0.6 + (p % 3) * 0.3,
@@ -430,7 +430,7 @@ function build3DStarlightCakeModel() {
                 z: Math.sin(a) * r,
                 part: "plate",
                 char: isRim ? "=" : "·",
-                color: isRim ? "rgb(215, 225, 255)" : "rgb(175, 190, 235)",
+                color: isRim ? "rgb(243, 234, 211)" : "rgb(206, 180, 150)",
                 orderNorm: 0.05 + ring * 0.1
             });
         }
@@ -475,7 +475,7 @@ function build3DStarlightCakeModel() {
                 color = "rgb(255, 242, 250)";
             } else if (isCreamLayer) {
                 char = "=";
-                color = "rgb(225, 195, 255)";
+                color = "rgb(226, 192, 168)";
             }
 
             bodyPoints.push({
@@ -571,7 +571,7 @@ function build3DStarlightCakeModel() {
         const isBigStar = i % 4 === 0 && !isHeart;
 
         let char = "·";
-        let color = "rgb(210, 180, 255)";
+        let color = "rgb(224, 195, 156)";
         if (isHeart) {
             char = "♥";
             color = "rgb(255, 128, 192)";
@@ -851,7 +851,7 @@ function initAsciiCake() {
                 scale: proj.scale * (0.9 + st * 0.4),
                 alpha: (1 - st) * 0.78,
                 char: sp.char,
-                color: "rgb(218, 212, 238)",
+                color: "rgb(240, 232, 213)",
                 glow: null
             });
         }
@@ -1005,14 +1005,14 @@ export const surpriseHandlers = {
         const wishText = input.value.trim();
 
         if (!wishText) {
-            feedback.style.color = "#ff85b3";
+            feedback.style.color = "#E8A0AC";
             feedback.innerText = "Tulis dulu pesan atau harapanmu ya! ✍️";
             motionPlay(input, { x: [0, -6, 6, -4, 4, 0] }, { duration: 0.35 });
             return;
         }
 
         if (FORMSPREE_URL.includes("GANTI_DENGAN_KODE_ANDA")) {
-            feedback.style.color = "#a8ffcb";
+            feedback.style.color = "#EFE2C6";
             feedback.innerText = "Harapanmu tersimpan di semesta! ✨ (Pasang link Formspree agar masuk ke email)";
             input.value = "";
             return;
@@ -1030,15 +1030,15 @@ export const surpriseHandlers = {
             });
 
             if (response.ok) {
-                feedback.style.color = "#a8ffcb";
+                feedback.style.color = "#EFE2C6";
                 feedback.innerText = "Pesanmu sudah terkirim! Semoga terwujud ✨💌";
                 input.value = "";
             } else {
-                feedback.style.color = "#ff85b3";
+                feedback.style.color = "#E8A0AC";
                 feedback.innerText = "Gagal mengirim pesan. Coba sebentar lagi.";
             }
         } catch (_) {
-            feedback.style.color = "#ff85b3";
+            feedback.style.color = "#E8A0AC";
             feedback.innerText = "Terjadi kesalahan jaringan.";
         } finally {
             btn.disabled = false;

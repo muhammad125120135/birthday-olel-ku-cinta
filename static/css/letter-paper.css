@@ -62,12 +62,12 @@
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #7eb3ff;
-    background: rgba(91, 141, 238, 0.12);
-    border: 1px dashed rgba(91, 141, 238, 0.4);
+    color: #EFE2C6;
+    background: rgba(176, 48, 60, 0.12);
+    border: 1px dashed rgba(176, 48, 60, 0.4);
     padding: 3px 10px;
     border-radius: 4px;
-    box-shadow: 0 2px 10px rgba(91, 141, 238, 0.14);
+    box-shadow: 0 2px 10px rgba(176, 48, 60, 0.14);
 }
 
 .main-title {
@@ -77,10 +77,10 @@
     font-weight: 700;
     line-height: 1.06;
     letter-spacing: -0.01em;
-    background: linear-gradient(135deg, #e8edf8 0%, #7eb3ff 50%, #c9d8f5 100%);
+    background: linear-gradient(135deg, #F7ECD4 0%, #EFE2C6 50%, #EFE2C6 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 4px 14px rgba(91, 141, 238, 0.3));
+    filter: drop-shadow(0 4px 14px rgba(176, 48, 60, 0.3));
 }
 
 .main-title span {
@@ -93,7 +93,7 @@
     font-family: 'Caveat', cursive;
     font-size: 1.18rem;
     font-weight: 600;
-    color: #a8c8ff;
+    color: #E6D7B9;
     letter-spacing: 0.02em;
     transform: rotate(-1deg);
     opacity: 0.92;
@@ -128,11 +128,11 @@
     padding: 8px;
     border-radius: 16px;
     /* Navy blue cover like the reference image */
-    background: linear-gradient(145deg, #1e3268 0%, #1a2744 52%, #111b35 100%);
+    background: linear-gradient(145deg, #711426 0%, #5E0F1A 52%, #4E0C16 100%);
     box-shadow:
-        0 24px 50px rgba(8, 12, 28, 0.78),
-        0 0 0 1px rgba(91, 141, 238, 0.2),
-        inset 0 1px 2px rgba(201, 216, 245, 0.16);
+        0 24px 50px rgba(46, 8, 16, 0.78),
+        0 0 0 1px rgba(176, 48, 60, 0.2),
+        inset 0 1px 2px rgba(239, 226, 198, 0.16);
     display: flex;
     perspective: 1800px;
     user-select: none;
@@ -145,11 +145,11 @@
     border-radius: 12px;
     background: repeating-linear-gradient(
         90deg,
-        #dce7f8 0px,
-        #c9d8f5 2px,
-        #edf2fc 4px
+        #F7ECD4 0px,
+        #EFE2C6 2px,
+        #FFF5E1 4px
     );
-    box-shadow: 0 4px 12px rgba(10, 15, 36, 0.4);
+    box-shadow: 0 4px 12px rgba(48, 8, 16, 0.4);
     pointer-events: none;
     z-index: 1;
 }
@@ -172,17 +172,17 @@
     width: 50%;
     height: 100%;
     overflow: hidden;
-    background-color: #f4f7fe;
+    background-color: #FFF5E1;
     background-image:
-        radial-gradient(circle at 18% 15%, rgba(223, 243, 241, 0.7) 0%, transparent 55%),
-        radial-gradient(circle at 82% 85%, rgba(190, 227, 240, 0.42) 0%, transparent 60%),
+        radial-gradient(circle at 18% 15%, rgba(255, 245, 225, 0.7) 0%, transparent 55%),
+        radial-gradient(circle at 82% 85%, rgba(239, 226, 198, 0.42) 0%, transparent 60%),
         repeating-linear-gradient(
             0deg,
             transparent 0px,
             transparent 23px,
-            rgba(91, 141, 238, 0.14) 24px
+            rgba(176, 48, 60, 0.14) 24px
         );
-    color: #0f1c38;
+    color: #3B0A12;
     z-index: 2;
 }
 
@@ -190,7 +190,7 @@
 .page-left {
     border-radius: 11px 3px 3px 11px;
     box-shadow:
-        inset -14px 0 24px rgba(15, 28, 56, 0.12),
+        inset -14px 0 24px rgba(64, 10, 20, 0.12),
         inset 2px 0 5px rgba(255, 255, 255, 0.85);
     cursor: pointer;
 }
@@ -199,7 +199,7 @@
 .page-right {
     border-radius: 3px 11px 11px 3px;
     box-shadow:
-        inset 14px 0 24px rgba(15, 28, 56, 0.12),
+        inset 14px 0 24px rgba(64, 10, 20, 0.12),
         inset -2px 0 5px rgba(255, 255, 255, 0.85);
     cursor: pointer;
 }
@@ -215,9 +215,9 @@
     background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(15, 28, 56, 0.1) 32%,
-        rgba(13, 21, 38, 0.24) 50%,
-        rgba(15, 28, 56, 0.1) 68%,
+        rgba(64, 10, 20, 0.1) 32%,
+        rgba(59, 10, 18, 0.24) 50%,
+        rgba(64, 10, 20, 0.1) 68%,
         transparent 100%
     );
     pointer-events: none;
@@ -231,7 +231,7 @@
     bottom: 0;
     right: 0;
     width: 9px;
-    background-image: radial-gradient(circle at 100% 50%, rgba(91, 141, 238, 0.28) 3px, transparent 3.5px);
+    background-image: radial-gradient(circle at 100% 50%, rgba(176, 48, 60, 0.28) 3px, transparent 3.5px);
     background-size: 9px 14px;
     pointer-events: none;
     z-index: 4;
@@ -240,7 +240,7 @@
 .page-lace-left {
     right: auto;
     left: 0;
-    background-image: radial-gradient(circle at 0% 50%, rgba(91, 141, 238, 0.28) 3px, transparent 3.5px);
+    background-image: radial-gradient(circle at 0% 50%, rgba(176, 48, 60, 0.28) 3px, transparent 3.5px);
 }
 
 /* Lipatan sudut kanan bawah */
@@ -253,12 +253,12 @@
     background: linear-gradient(
         135deg,
         transparent 48%,
-        rgba(91, 141, 238, 0.22) 50%,
-        #e4eef7 54%,
-        #c9d8f5 100%
+        rgba(176, 48, 60, 0.22) 50%,
+        #FFF5E1 54%,
+        #EFE2C6 100%
     );
     border-top-left-radius: 8px;
-    box-shadow: -2px -2px 5px rgba(15, 28, 56, 0.12);
+    box-shadow: -2px -2px 5px rgba(64, 10, 20, 0.12);
     pointer-events: none;
     transition: transform 0.2s ease;
     transform-origin: bottom right;
@@ -288,18 +288,18 @@
     justify-content: space-between;
     padding-bottom: 8px;
     margin-bottom: 6px;
-    border-bottom: 1px dashed rgba(58, 92, 168, 0.35);
+    border-bottom: 1px dashed rgba(155, 29, 48, 0.35);
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.72rem;
-    color: #3a5ca8;
+    color: #9B1D30;
 }
 
 .scrapbook-chapter-pill {
     padding: 2px 9px;
     border-radius: 4px;
-    background: rgba(190, 227, 240, 0.55);
-    border: 1px dashed rgba(58, 92, 168, 0.45);
-    color: #1a2744;
+    background: rgba(239, 226, 198, 0.55);
+    border: 1px dashed rgba(155, 29, 48, 0.45);
+    color: #5E0F1A;
     font-family: 'Courier New', Courier, monospace;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -312,7 +312,7 @@
     font-style: normal;
     font-size: 0.72rem;
     letter-spacing: 0.03em;
-    color: #3a5ca8;
+    color: #9B1D30;
 }
 
 .scrapbook-text-body {
@@ -329,10 +329,10 @@
     font-family: 'Caveat', cursive;
     font-size: 1.46rem;
     font-weight: 700;
-    color: #1a2744;
+    color: #5E0F1A;
     line-height: 1.18;
     padding: 0 6px 2px 2px;
-    background: linear-gradient(transparent 58%, rgba(190, 227, 240, 0.75) 58%);
+    background: linear-gradient(transparent 58%, rgba(239, 226, 198, 0.75) 58%);
     transform: rotate(-0.8deg);
 }
 
@@ -341,14 +341,14 @@
     font-family: 'Lora', Georgia, serif;
     font-size: 0.84rem;
     line-height: 24px;
-    color: #0f1c38;
+    color: #3B0A12;
     letter-spacing: 0.008em;
 }
 
 .scrapbook-closing-block {
     margin-top: 4px;
     padding-top: 8px;
-    border-top: 1px dotted rgba(58, 92, 168, 0.35);
+    border-top: 1px dotted rgba(155, 29, 48, 0.35);
 }
 
 .scrapbook-closing-text {
@@ -356,7 +356,7 @@
     font-family: 'Caveat', cursive;
     font-size: 1.36rem;
     font-weight: 700;
-    color: #2b3f6e;
+    color: #800020;
     line-height: 1.25;
 }
 
@@ -365,7 +365,7 @@
     font-family: 'Caveat', cursive;
     font-size: 1.2rem;
     font-weight: 700;
-    color: #3a5ca8;
+    color: #9B1D30;
     transform: rotate(-1.5deg);
     display: inline-block;
 }
@@ -375,11 +375,11 @@
     align-items: center;
     justify-content: space-between;
     padding-top: 7px;
-    border-top: 1px dashed rgba(58, 92, 168, 0.28);
+    border-top: 1px dashed rgba(155, 29, 48, 0.28);
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.67rem;
     letter-spacing: 0.04em;
-    color: #3a5ca8;
+    color: #9B1D30;
 }
 
 /* ============================================================================
@@ -393,10 +393,10 @@
     /* Halaman kolase dibedakan dari surat: kertas hangat seperti album foto. */
     background:
         radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.86) 0 2px, transparent 2.8px),
-        radial-gradient(circle at 83% 18%, rgba(235, 163, 183, 0.18) 0 1px, transparent 2px),
-        linear-gradient(135deg, #fffaf1 0%, #fff2eb 50%, #f9e9ef 100%);
+        radial-gradient(circle at 83% 18%, rgba(216, 154, 163, 0.18) 0 1px, transparent 2px),
+        linear-gradient(135deg, #FFF8EC 0%, #FBEEE0 50%, #F7E8E0 100%);
     background-size: 18px 18px, 24px 24px, auto;
-    box-shadow: inset 0 0 0 1px rgba(191, 129, 146, 0.18);
+    box-shadow: inset 0 0 0 1px rgba(165, 94, 107, 0.18);
 }
 
 .scrapbook-right-slot {
@@ -436,18 +436,18 @@
 
 .flip-front {
     border-radius: 3px 11px 11px 3px;
-    background-color: #f4f7fe;
+    background-color: #FFF5E1;
     background-image:
-        radial-gradient(circle at 18% 15%, rgba(223, 243, 241, 0.7) 0%, transparent 55%),
-        radial-gradient(circle at 82% 85%, rgba(190, 227, 240, 0.42) 0%, transparent 60%),
+        radial-gradient(circle at 18% 15%, rgba(255, 245, 225, 0.7) 0%, transparent 55%),
+        radial-gradient(circle at 82% 85%, rgba(239, 226, 198, 0.42) 0%, transparent 60%),
         repeating-linear-gradient(
             0deg,
             transparent 0px,
             transparent 23px,
-            rgba(91, 141, 238, 0.14) 24px
+            rgba(176, 48, 60, 0.14) 24px
         );
     box-shadow:
-        inset 14px 0 24px rgba(15, 28, 56, 0.12),
+        inset 14px 0 24px rgba(64, 10, 20, 0.12),
         inset -2px 0 5px rgba(255, 255, 255, 0.85);
 }
 
@@ -455,26 +455,26 @@
 .flip-leaf-back {
     transform: rotateY(180deg);
     border-radius: 11px 3px 3px 11px;
-    background-color: #f4f7fe;
+    background-color: #FFF5E1;
     background-image:
-        radial-gradient(circle at 18% 15%, rgba(223, 243, 241, 0.7) 0%, transparent 55%),
-        radial-gradient(circle at 82% 85%, rgba(190, 227, 240, 0.42) 0%, transparent 60%),
+        radial-gradient(circle at 18% 15%, rgba(255, 245, 225, 0.7) 0%, transparent 55%),
+        radial-gradient(circle at 82% 85%, rgba(239, 226, 198, 0.42) 0%, transparent 60%),
         repeating-linear-gradient(
             0deg,
             transparent 0px,
             transparent 23px,
-            rgba(91, 141, 238, 0.14) 24px
+            rgba(176, 48, 60, 0.14) 24px
         );
-    color: #0f1c38;
+    color: #3B0A12;
     box-shadow:
-        inset -14px 0 24px rgba(15, 28, 56, 0.12),
+        inset -14px 0 24px rgba(64, 10, 20, 0.12),
         inset 2px 0 5px rgba(255, 255, 255, 0.85);
 }
 
 .flip-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(13, 21, 38, 0.15), transparent 45%, rgba(13, 21, 38, 0.08));
+    background: linear-gradient(90deg, rgba(59, 10, 18, 0.15), transparent 45%, rgba(59, 10, 18, 0.08));
     pointer-events: none;
 }
 
@@ -492,26 +492,26 @@
 .btn-scrapbook-nav {
     padding: 8px 16px;
     border-radius: 8px;
-    border: 1px solid rgba(91, 141, 238, 0.35);
-    background: rgba(26, 39, 68, 0.88);
-    color: #e8edf8;
+    border: 1px solid rgba(176, 48, 60, 0.35);
+    background: rgba(94, 15, 26, 0.88);
+    color: #F7ECD4;
     font-size: 0.82rem;
     font-weight: 500;
     cursor: pointer;
     transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 4px 12px rgba(8, 12, 28, 0.4), inset 0 1px 0 rgba(201, 216, 245, 0.12);
+    box-shadow: 0 4px 12px rgba(46, 8, 16, 0.4), inset 0 1px 0 rgba(239, 226, 198, 0.12);
 }
 
 .btn-scrapbook-nav.primary {
-    background: linear-gradient(135deg, rgba(58, 92, 168, 0.92), rgba(43, 63, 110, 0.95));
-    border-color: rgba(126, 179, 255, 0.55);
+    background: linear-gradient(135deg, rgba(155, 29, 48, 0.92), rgba(128, 0, 32, 0.95));
+    border-color: rgba(239, 226, 198, 0.55);
     color: #ffffff;
 }
 
 .btn-scrapbook-nav:hover:not(:disabled) {
     transform: translateY(-1px);
-    background: rgba(43, 63, 110, 0.95);
-    box-shadow: 0 6px 16px rgba(91, 141, 238, 0.24);
+    background: rgba(128, 0, 32, 0.95);
+    box-shadow: 0 6px 16px rgba(176, 48, 60, 0.24);
 }
 
 .btn-scrapbook-nav:disabled {
@@ -522,9 +522,9 @@
 .scrapbook-page-badge {
     padding: 6px 14px;
     border-radius: 8px;
-    background: rgba(13, 21, 38, 0.85);
-    border: 1px solid rgba(91, 141, 238, 0.28);
-    color: #7eb3ff;
+    background: rgba(59, 10, 18, 0.85);
+    border: 1px solid rgba(176, 48, 60, 0.28);
+    color: #EFE2C6;
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.8rem;
     font-weight: 600;
@@ -552,7 +552,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: rgba(126, 75, 103, 0.72);
+    color: rgba(110, 43, 58, 0.72);
     font-family: "Courier Prime", monospace;
     font-size: clamp(0.46rem, 0.85vw, 0.62rem);
     letter-spacing: 0.12em;
@@ -565,27 +565,27 @@
     position: absolute;
     width: 24%;
     height: 4.2%;
-    background: repeating-linear-gradient(135deg, rgba(246, 187, 204, 0.72) 0 7px, rgba(255, 225, 234, 0.8) 7px 14px);
-    border: 1px solid rgba(194, 118, 144, 0.16);
-    box-shadow: 0 2px 4px rgba(84, 54, 72, 0.12);
+    background: repeating-linear-gradient(135deg, rgba(227, 179, 186, 0.72) 0 7px, rgba(243, 220, 220, 0.8) 7px 14px);
+    border: 1px solid rgba(168, 82, 99, 0.16);
+    box-shadow: 0 2px 4px rgba(74, 36, 48, 0.12);
     opacity: 0.85;
     z-index: 1;
     pointer-events: none;
 }
 
 .sb-washi-top { top: 8%; left: 4%; transform: rotate(-8deg); }
-.sb-washi-bottom { bottom: 5%; right: 3%; transform: rotate(7deg); background: repeating-linear-gradient(135deg, rgba(187, 215, 236, 0.72) 0 7px, rgba(226, 241, 250, 0.8) 7px 14px); }
+.sb-washi-bottom { bottom: 5%; right: 3%; transform: rotate(7deg); background: repeating-linear-gradient(135deg, rgba(247, 236, 212, 0.72) 0 7px, rgba(255, 245, 225, 0.8) 7px 14px); }
 
 .sb-sparkle {
     position: absolute;
-    color: #bb6e8f;
+    color: #A85263;
     text-shadow: 0 1px 1px rgba(255, 255, 255, 0.9);
     z-index: 1;
     pointer-events: none;
 }
 
 .sb-sparkle-one { top: 14%; right: 4%; font-size: 0.9rem; }
-.sb-sparkle-two { bottom: 8%; left: 4%; font-size: 0.95rem; color: #d69a4d; }
+.sb-sparkle-two { bottom: 8%; left: 4%; font-size: 0.95rem; color: #B98342; }
 .sb-sparkle-three { top: 46%; left: 2%; font-size: 0.68rem; }
 
 .sb-memory-note {
@@ -597,11 +597,11 @@
     transform: rotate(2deg);
     background: linear-gradient(135deg, rgba(255, 252, 222, 0.96), rgba(255, 244, 197, 0.92));
     border: 1px solid rgba(182, 146, 79, 0.22);
-    box-shadow: 2px 3px 7px rgba(84, 54, 72, 0.16);
-    color: #63536e;
+    box-shadow: 2px 3px 7px rgba(74, 36, 48, 0.16);
+    color: #5E3A44;
     text-align: center;
-    /* Tetap di belakang foto, sehingga tidak pernah menutup memori utama. */
-    z-index: 1;
+    /* Selalu di atas kolase: catatan harus terbaca, bukan tertutup stiker. */
+    z-index: 6;
     pointer-events: none;
 }
 
@@ -617,7 +617,7 @@
 }
 
 .sb-note-pin { display: none; }
-.sb-note-label { display: block; color: #8e7890; font-family: "Courier Prime", monospace; font-size: clamp(0.36rem, 0.58vw, 0.46rem); letter-spacing: 0.05em; text-transform: uppercase; }
+.sb-note-label { display: block; color: #8A6470; font-family: "Courier Prime", monospace; font-size: clamp(0.36rem, 0.58vw, 0.46rem); letter-spacing: 0.05em; text-transform: uppercase; }
 .sb-memory-note strong { display: block; margin: 1px 0; font-family: "Caveat", cursive; font-size: clamp(0.6rem, 1.05vw, 0.78rem); line-height: 0.95; font-weight: 700; }
 .sb-memory-note em { display: block; font-family: "Caveat", cursive; font-size: clamp(0.5rem, 0.74vw, 0.58rem); line-height: 1; }
 
@@ -740,8 +740,8 @@
 }
 .sb-p3-tool {
     top: 48%;
-    right: 0%;
-    width: 23%;
+    right: 1.5%;
+    width: 22%;
     max-height: none;
     transform: translateY(-50%) rotate(2deg);
     z-index: 2;
@@ -830,10 +830,10 @@
     z-index: 2;
 }
 .sb-p7-bot {
-    bottom: 2%;
-    right: 2%;
-    width: 68%;
-    max-height: 50%;
+    bottom: 4%;
+    right: 3%;
+    width: 66%;
+    max-height: 46%;
     transform: rotate(3.5deg);
     z-index: 3;
 }
@@ -856,17 +856,17 @@
     z-index: 2;
 }
 .sb-p8-cats {
-    bottom: -1%;
-    right: 0%;
-    width: 43%;
+    bottom: 1.5%;
+    right: 1%;
+    width: 42%;
     max-height: none;
     transform: rotate(4deg);
     z-index: 3;
 }
 .sb-p8-flower {
-    bottom: 0%;
-    left: -2%;
-    width: 28%;
+    bottom: 2%;
+    left: 0%;
+    width: 27%;
     max-height: none;
     transform: rotate(-8deg);
     z-index: 4;
@@ -877,7 +877,7 @@
     top: 50%;
     left: 6%;
     width: 33%;
-    max-height: 92%;
+    max-height: 84%;
     transform: translateY(-50%) rotate(-2.5deg);
     z-index: 2;
 }
@@ -885,7 +885,7 @@
     top: 50%;
     right: 4%;
     width: 53%;
-    max-height: 92%;
+    max-height: 84%;
     transform: translateY(-50%) rotate(2deg);
     z-index: 3;
 }
@@ -940,15 +940,18 @@
     }
 
     .scrapbook-right-inner {
-        height: clamp(300px, 78vw, 410px);
+        /* Rasio dikunci ke bentuk asli kolase (potret), bukan tinggi tetap,
+           supaya tidak jadi melebar dan menyisakan ruang kosong di kiri-kanan. */
+        height: auto;
+        aspect-ratio: 380 / 448;
         display: flex;
         align-items: center;
         justify-content: center;
     }
 
     .scrapbook-right-slot {
-        max-width: 380px;
-        margin: 0 auto;
+        max-width: none;
+        margin: 0;
     }
 }
 
@@ -959,7 +962,7 @@
     margin-top: 22px;
     text-align: center;
     font-size: 0.82rem;
-    color: rgba(201, 216, 245, 0.78);
+    color: rgba(239, 226, 198, 0.78);
     letter-spacing: 0.04em;
     animation: gentleFloatHint 2.6s ease-in-out infinite;
 }

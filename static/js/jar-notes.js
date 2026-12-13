@@ -395,10 +395,13 @@ function initCurvedRainbowLabels() {
                     const y = archY + waveY;
                     const rot = norm * 3.0 + waveCos * 1.3;
 
-                    const hue = Math.round(((wavePhase * (180 / Math.PI)) % 360 + 360) % 360);
-                    const lightness = Math.round(74 + waveSin * 5);
+                    // Warna tetap di rentang krem → wine, tidak keluar dari palet.
+                    const mix = waveSin * 0.5 + 0.5;
+                    const r = Math.round(255 - mix * 44);
+                    const g = Math.round(245 - mix * 108);
+                    const b = Math.round(225 - mix * 91);
 
-                    span.style.color = `hsl(${hue}, 92%, ${lightness}%)`;
+                    span.style.color = `rgb(${r}, ${g}, ${b})`;
                     span.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(1)}deg)`;
                 }
             });
